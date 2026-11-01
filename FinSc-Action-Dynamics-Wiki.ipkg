@@ -12,6 +12,7 @@ modules = Wiki.Generators,
           Wiki.LawHomomorphismSpec,
           Wiki.Main,
           Wiki.PhysicsScaleTransformSpec,
+          Wiki.PythagoreanSpreadObservablesSpec,
           Wiki.QuadStreamPhysicalLawsSpec
 
 main = Wiki.Main

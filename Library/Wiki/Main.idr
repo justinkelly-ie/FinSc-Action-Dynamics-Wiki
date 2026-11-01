@@ -8,6 +8,7 @@ import Wiki.LawHomomorphismSpec
 import Wiki.QuadStreamPhysicalLawsSpec
 import Wiki.DensityStreamSpec
 import Wiki.DynamicPythagoreanSpreadSpec
+import Wiki.PythagoreanSpreadObservablesSpec
 import Reflect.ActionAuditor
 import Language.Reflection
 
@@ -125,6 +126,14 @@ main = do
      then putStrLn "   [PASSED] 2LTT Staged Symplectic Evolution (O(log N) Squaring) & Stationary Action MultisetPathIso Verified!"
      else do
        putStrLn "   [FAILED] Staged Symplectic Evolution / MultisetPathIso Specs Failed!"
+       exitWith (ExitFailure 1)
+  putStrLn ""
+  putStrLn "9. Dynamic Pythagorean Spread Maxel Observables & Multi-Particle QuadStream Specs:"
+  p6 <- auditPythagoreanSpreadObservablesSpecProof
+  if p6
+     then putStrLn "   [PASSED] Dynamic Pythagorean Spread Observables & Multi-Particle QuadStreams Verified!"
+     else do
+       putStrLn "   [FAILED] Dynamic Pythagorean Spread Observables Specs Failed!"
        exitWith (ExitFailure 1)
   putStrLn "========================================================"
   putStrLn "  PHYSICS WIKI VERIFICATION COMPLETE: ALL PASSED!"
