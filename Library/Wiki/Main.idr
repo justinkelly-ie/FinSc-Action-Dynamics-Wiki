@@ -48,6 +48,9 @@ prfAuditDeforestedQuadStreamPipeline = auditDeforestedQuadStreamPipeline
 0 prfAuditCompositeCosmicBaryonConservation : Reflect.ActionAuditor.auditCompositeCosmicBaryonConservationProofExport = True
 prfAuditCompositeCosmicBaryonConservation = auditCompositeCosmicBaryonConservation
 
+0 prfAuditCatalogPipelinePartition : Reflect.ActionAuditor.auditCatalogPipelinePartitionProofExport = True
+prfAuditCatalogPipelinePartition = auditCatalogPipelinePartition
+
 main : IO ()
 main = do
   putStrLn "========================================================"
@@ -65,6 +68,7 @@ main = do
   putStrLn "   - Discrete Symplectic Leapfrog Linear State Transduction: INJECTED & VALID (Refl) ✅"
   putStrLn "   - Deforested Quad-Stream Pipeline Primorial 210 Budget: INJECTED & VALID (Refl) ✅"
   putStrLn "   - Multi-Epoch Cosmic Baryon Evolution & Conservation: INJECTED & VALID (Refl) ✅"
+  putStrLn "   - 2LTT Staged Catalog Pipeline & Parabolic Dark Matter Drain: INJECTED & VALID (Refl) ✅"
 
   putStrLn ""
   putStrLn "1. Discrete Action & Euler-Lagrange Geodesic Proof Audits:"
@@ -134,6 +138,13 @@ main = do
      then putStrLn "   [PASSED] Dynamic Pythagorean Spread Observables & Multi-Particle QuadStreams Verified!"
      else do
        putStrLn "   [FAILED] Dynamic Pythagorean Spread Observables Specs Failed!"
+       exitWith (ExitFailure 1)
+  putStrLn ""
+  putStrLn "10. 2LTT Staged QuadStream Law Catalog & Parabolic Dark Matter Specs:"
+  if auditCatalogPipelinePartitionProofExport
+     then putStrLn "   [PASSED] 2LTT Staged QuadStream Law Catalog & Parabolic Dark Matter Verified!"
+     else do
+       putStrLn "   [FAILED] QuadStream Law Catalog Specs Failed!"
        exitWith (ExitFailure 1)
   putStrLn "========================================================"
   putStrLn "  PHYSICS WIKI VERIFICATION COMPLETE: ALL PASSED!"
