@@ -14,7 +14,7 @@ Physical trajectories satisfy action principle stationary point homomorphisms:
 ```idris
 module Wiki.PhysicsScaleTransformSpec
 
-import Core
+import MetricSubstrate
 import PhaseUnfolding
 import ActionDynamics
 import Stage0.OnSeq.FusedStream

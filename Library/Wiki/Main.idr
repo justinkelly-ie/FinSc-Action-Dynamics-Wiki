@@ -1,7 +1,7 @@
 module Wiki.Main
 
 import System
-import Core
+import MetricSubstrate
 import ActionDynamics
 import Wiki.PhysicsScaleTransformSpec
 import Wiki.LawHomomorphismSpec

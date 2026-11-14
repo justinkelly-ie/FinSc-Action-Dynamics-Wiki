@@ -31,7 +31,7 @@ Physical dynamics in Layer 3 form structure-preserving functors $F : \mathbf{Sta
 ```idris
 module Wiki.LawHomomorphismSpec
 
-import Core
+import MetricSubstrate
 import Stage1.Order.Preorder
 import Stage0.OnSeq.FusedStream
 import Stage0.StructuralFuel
