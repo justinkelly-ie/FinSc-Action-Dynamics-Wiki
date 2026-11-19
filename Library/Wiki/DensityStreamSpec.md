@@ -39,9 +39,9 @@ public export
 prop_densityNormStreamEquivalenceGen : Integer -> Bool
 prop_densityNormStreamEquivalenceGen valRaw =
   let val = intToBoxInt valRaw
-      m = AddM (intToBoxInt 0) val ZeroM
+      m = singletonCarrier (intToBoxInt 0) val
       qs = MkQuadStream m m m m
-      normDirect = multisetSum m + multisetSum m + multisetSum m + multisetSum m
+      normDirect = totalMassBox m + totalMassBox m + totalMassBox m + totalMassBox m
       normStream = evaluateQuadStreamDensityNorm qs
   in normStream == normDirect
 
@@ -50,7 +50,7 @@ public export
 prop_spinorDensityStreamPositivityGen : Integer -> Bool
 prop_spinorDensityStreamPositivityGen valRaw =
   let val = intToBoxInt (abs valRaw)
-      m = AddM (intToBoxInt 0) val ZeroM
+      m = singletonCarrier (intToBoxInt 0) val
       qs = MkQuadStream m m m m
       densityStream = evaluateQuadStreamSpinorDensity qs
   in unwrapBox densityStream >= 0
@@ -60,8 +60,8 @@ public export
 prop_chernNumberStreamExtractionGen : Integer -> Bool
 prop_chernNumberStreamExtractionGen valRaw =
   let val = intToBoxInt valRaw
-      e = AddM (intToBoxInt 0) val ZeroM
-      qs = MkQuadStream e ZeroM ZeroM ZeroM
+      e = singletonCarrier (intToBoxInt 0) val
+      qs = MkQuadStream e neutral neutral neutral
       c1Stream = evaluateQuadStreamChernNumber qs
   in c1Stream == val
 

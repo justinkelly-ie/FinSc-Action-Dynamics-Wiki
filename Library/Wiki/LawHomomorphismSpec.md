@@ -1,28 +1,38 @@
-# 🌌 Physical Law Functor & Applicative Homomorphism Specification
+# 🌌 Physical Law Transform & Container Preservation Specification
 
-Documents and verifies discrete physical law functors ($F$), applicative naturality homomorphisms ($\eta : F \Rightarrow G$), gauge-spinor shear coupling, and 3D toroidal astrodynamics precession under Sandy Maguire's Homomorphic Observation framework using QuickCheck property testing.
-
----
-
-## 1. Physical Law Functor $\leftrightarrow$ Multiset Applicative Homomorphism Duality Dictionary
-
-| Physical Functor Construct | Category-Theoretic Dual | Native Multiset Implementation |
-| :--- | :--- | :--- |
-| **Physical Law Functor $F$** | State Functor $F : \mathbf{State} \to \mathbf{State}$ | `prop_lawFunctorIdentityOnMultiset : List (Integer, Integer) -> Bool` |
-| **Physical Law Composition $F(g \circ f)$** | Functor Composition $F(g) \circ F(f)$ | `prop_lawFunctorCompositionOnMultiset : List (Integer, Integer) -> Bool` |
-| **Applicative State Injection $\eta$** | Natural Transformation $\eta(\text{pure}(x))$ | `prop_applicativeHomomorphismPureMaybeMultiset : Integer -> Bool` |
-| **Composed State Morphism** | Monadic Functor Pipeline | `prop_purePreservedOnComposedIdMaybeMultiset : Integer -> Bool` |
+Documents and verifies discrete physical law transforms on `Multiset` and value containers (`map` identity and composition), applicative envelope embedding (`pure`), gauge-spinor shear coupling, and 3D toroidal astrodynamics precession using QuickCheck property testing.
 
 ---
 
-## 2. Mathematical Foundation & Law Homomorphisms
+## 1. Physical Law Transforms & Multiset Container Properties
 
-Physical dynamics in Layer 3 form structure-preserving functors $F : \mathbf{State} \to \mathbf{State}$ and natural transformations $\eta : F \Rightarrow G$:
+| Physical Transform Construct | Native Multiset Implementation |
+| :--- | :--- |
+| **Law Identity on Containers** | `prop_lawFunctorIdentityOnMultiset : List (Integer, Integer) -> Bool` |
+| **Sequential Law Composition** | `prop_lawFunctorCompositionOnMultiset : List (Integer, Integer) -> Bool` |
+| **Single-Token Injection** | `prop_applicativeHomomorphismPureMaybeMultiset : Integer -> Bool` |
+| **Composed Identity Pipeline** | `prop_purePreservedOnComposedIdMaybeMultiset : Integer -> Bool` |
 
-1. **Law Functor Identity**: $F(\text{id}) \equiv \text{id}$
-2. **Law Functor Composition**: $F(g \circ f) \equiv F(g) \circ F(f)$
-3. **Applicative Naturality Homomorphism**: $\eta(\text{pure}(x)) \equiv \text{pure}(\eta(x))$
+---
+
+## 2. Mathematical Foundation & Law Composition
+
+Physical dynamics in Layer 3 form structure-preserving coordinate and weight transforms over discrete states:
+
+1. **Identity Map Invariance**: $\text{map}(\text{id}) \equiv \text{id}$
+2. **Sequential Law Composition**: $\text{map}(g \circ f) \equiv \text{map}(g) \circ \text{map}(f)$
+3. **Envelope Embedding Coherence**: Lifting single tokens preserves singleton weights
 4. **Gauge-Spinor Shear Coupling Invariance**: $\text{shear}(S) \cdot \text{coupling}(G) \equiv \text{invariant}$
+
+---
+
+## Reference for Category Theory Readers
+
+| Multiset / Maxel Algebra Construct | Category Theory Analogy |
+| :--- | :--- |
+| `ScaleLawTransform` (`LawFunctor`) | State functor $F : \mathbf{State} \to \mathbf{State}$ |
+| Singleton envelope embedding (`pure`) | Natural transformation $\eta : F \Rightarrow G$ |
+| Sequential `composeScaleLawTransforms` | Functor / morphism pipeline |
 
 ---
 

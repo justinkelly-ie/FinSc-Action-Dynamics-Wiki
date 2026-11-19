@@ -51,27 +51,27 @@ prop_physicalQuadStreamFilterPreservationGen : Nat -> Integer -> Bool
 prop_physicalQuadStreamFilterPreservationGen degRaw valRaw =
   let val = intToBoxInt valRaw
       deg = S (clampNat degRaw 12)
-      e = AddM (intToBoxInt 42) val ZeroM
-      h = AddM (intToBoxInt 42) val ZeroM
-      p = AddM (intToBoxInt 42) val ZeroM
-      s = AddM (intToBoxInt 42) val ZeroM
+      e = singletonCarrier (intToBoxInt 42) val
+      h = singletonCarrier (intToBoxInt 42) val
+      p = singletonCarrier (intToBoxInt 42) val
+      s = singletonCarrier (intToBoxInt 42) val
       qs = MkQuadStream e h p s
       qsFiltered = applyPhysicalQuadStreamFilter deg qs
       dBox = intToBoxInt (cast deg)
       rem = modBox (intToBoxInt 42) dBox
   in if rem == intToBoxInt 0
-       then multisetSum (ellipticStream qsFiltered) == val
-       else multisetSum (ellipticStream qsFiltered) == intToBoxInt 0
+       then totalMassBox (ellipticStream qsFiltered) == val
+       else totalMassBox (ellipticStream qsFiltered) == intToBoxInt 0
 
 ||| Property 2 (Generative QuickCheck): Quad-Stream Helmholtz Free Energy Evaluation
 public export
 prop_helmholtzQuadStreamEnergyConservationGen : Integer -> Bool
 prop_helmholtzQuadStreamEnergyConservationGen tempRaw =
   let temp = intToBoxInt tempRaw
-      e = AddM (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.ellipticLatticeCapacity) ZeroM
-      h = AddM (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.hyperbolicRomCapacity) ZeroM
-      p = AddM (intToBoxInt 0) (intToBoxInt 0) ZeroM
-      s = AddM (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.darkMatterTriangularResidue) ZeroM
+      e = singletonCarrier (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.ellipticLatticeCapacity)
+      h = singletonCarrier (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.hyperbolicRomCapacity)
+      p = singletonCarrier (intToBoxInt 0) (intToBoxInt 0)
+      s = singletonCarrier (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.darkMatterTriangularResidue)
       qs = MkQuadStream e h p s
       fe = evalQuadStreamHelmholtzFreeEnergy temp qs
       part = quadStreamToCosmicPartition qs
@@ -83,10 +83,10 @@ public export
 prop_tripleQuadPhysicalMetricInvarianceGen : Integer -> Bool
 prop_tripleQuadPhysicalMetricInvarianceGen valRaw =
   let val = intToBoxInt valRaw
-      e = AddM (intToBoxInt 0) val ZeroM
-      h = AddM (intToBoxInt 0) val ZeroM
-      p = AddM (intToBoxInt 0) val ZeroM
-      s = AddM (intToBoxInt 0) val ZeroM
+      e = singletonCarrier (intToBoxInt 0) val
+      h = singletonCarrier (intToBoxInt 0) val
+      p = singletonCarrier (intToBoxInt 0) val
+      s = singletonCarrier (intToBoxInt 0) val
       qs = MkQuadStream e h p s
       triad = evalPhysicalTripleQuadMetric qs (intToBoxInt 0, intToBoxInt 0)
   in ellipticQuadrance triad == val &&
@@ -98,10 +98,10 @@ prop_tripleQuadPhysicalMetricInvarianceGen valRaw =
 public export
 prop_physicalQuadStreamStaticBudgetClosure : Bool
 prop_physicalQuadStreamStaticBudgetClosure =
-  let e = AddM (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.ellipticLatticeCapacity) ZeroM
-      h = AddM (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.hyperbolicRomCapacity) ZeroM
-      p = AddM (intToBoxInt 0) (intToBoxInt 0) ZeroM
-      s = AddM (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.darkMatterTriangularResidue) ZeroM
+  let e = singletonCarrier (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.ellipticLatticeCapacity)
+      h = singletonCarrier (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.hyperbolicRomCapacity)
+      p = singletonCarrier (intToBoxInt 0) (intToBoxInt 0)
+      s = singletonCarrier (intToBoxInt 0) (natToBoxInt Stage1.FourGeometries.darkMatterTriangularResidue)
       qs = MkQuadStream e h p s
       part = quadStreamToCosmicPartition qs
   in (vmTokens part + deTokens part + dmTokens part) == natToBoxInt Stage1.FourGeometries.primorial210Budget
@@ -111,8 +111,8 @@ public export
 prop_quadStreamSectorOpticsInvarianceGen : Integer -> Bool
 prop_quadStreamSectorOpticsInvarianceGen valRaw =
   let val = intToBoxInt valRaw
-      m = AddM (intToBoxInt 0) val ZeroM
-      qs0 = MkQuadStream ZeroM ZeroM ZeroM ZeroM
+      m = singletonCarrier (intToBoxInt 0) val
+      qs0 = MkQuadStream neutral neutral neutral neutral
       eLens = makeQuadLens EllipticSector
       hLens = makeQuadLens HyperbolicSector
       pLens = makeQuadLens ParabolicSector
@@ -133,7 +133,7 @@ prop_compositeQuadLawPipelineMassTrackingGen : Nat -> Integer -> Bool
 prop_compositeQuadLawPipelineMassTrackingGen degRaw valRaw =
   let val = intToBoxInt valRaw
       deg = S (clampNat degRaw 12)
-      m = AddM (intToBoxInt 42) val ZeroM
+      m = singletonCarrier (intToBoxInt 42) val
       qs0 = MkQuadStream m m m m
       filterLaw = applyPhysicalQuadStreamFilter deg
       identityLaw = \q => q
