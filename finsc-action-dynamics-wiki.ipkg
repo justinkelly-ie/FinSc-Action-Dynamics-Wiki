@@ -1,0 +1,28 @@
+package finsc-action-dynamics-wiki
+version = 0.2.0
+authors = "Justin Kelly"
+brief   = "FinSc-Action-Dynamics-Wiki: Literate Laws of Physics Catalog & Verification Suite"
+
+depends = base >= 0.8.0
+        , linear
+        , idris2-quickcheck
+        , finsc-box
+        , finsc-spacetime
+        , finsc-lens
+        , finsc-physics
+        , finsc-action-dynamics
+
+sourcedir = "Library"
+
+modules = Wiki.ActionMechanicsLaws
+        , Wiki.ElectromagnetismWaveLaws
+        , Wiki.ThermodynamicsInfoLaws
+        , Wiki.QuantumSpinLaws
+        , Wiki.TopologyCondensedLaws
+        , Wiki.ParticleNuclearLaws
+        , Wiki.GravityCosmologyLaws
+        , Wiki.EmpiricalBenchmarkSpec
+        , Wiki.Main
+
+main = Wiki.Main
+executable = finsc-action-dynamics-wiki
