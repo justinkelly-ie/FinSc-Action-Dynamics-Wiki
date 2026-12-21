@@ -29,8 +29,12 @@ modules = Wiki.Mechanics.VariationalAndSymplectic
         , Wiki.Condensed.LatticeGaugeAndColorAlgebra
         , Wiki.Condensed.QuantumHallAndStringDefects
         , Wiki.Condensed.SuperconductivityAndFluids
-        , Wiki.ParticleNuclearLaws
-        , Wiki.GravityCosmologyLaws
+        , Wiki.Particle.ElectroweakAndFlavor
+        , Wiki.Particle.ConfinementHadronsAndScattering
+        , Wiki.Particle.NucleosynthesisAndChirality
+        , Wiki.Gravity.CompactObjectsAndHorizons
+        , Wiki.Gravity.HolographyAndSpinNetworks
+        , Wiki.Gravity.QuantumCosmologyAndGenesis
         , Wiki.EmpiricalBenchmarkSpec
         , Wiki.Main
 

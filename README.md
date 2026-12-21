@@ -1,4 +1,4 @@
-# FinSc-Action-Dynamics-Wiki: The 80 Laws of Physics & Empirical Benchmarks
+# FinSc-Action-Dynamics-Wiki: The 90 Laws of Physics & Empirical Benchmarks
 
 Literate Idris 2 verification suite and reference catalog for **Layer 5 `FinSc-Action-Dynamics`**, built on the 4-layer core stack (`FinSc-Box -> FinSc-SpaceTime -> FinSc-Lens -> FinSc-Physics`).
 
@@ -15,7 +15,7 @@ FinSc-Lens            (Layer 3: Non-Perturbing Horizons, Proportion Readouts, Bl
 FinSc-Physics         (Layer 4: Variational, GaugeSpin, Conservation)
     │
     ▼
-FinSc-Action-Dynamics (Layer 5: 80 Constructive Laws of Physics + Empirical Benchmarks)
+FinSc-Action-Dynamics (Layer 5: 90 Constructive Laws of Physics + 10 Empirical Benchmarks)
                         └── Verified by FinSc-Action-Dynamics-Wiki (off the main build path)
 ```
 
@@ -46,14 +46,22 @@ FinSc-Action-Dynamics (Layer 5: 80 Constructive Laws of Physics + Empirical Benc
 - [`GatesStabilizersAndOracles.md`](Library/Wiki/Quantum/GatesStabilizersAndOracles.md) — Laws 25, 25b, 25c, 25d: Teleportation 4-syndrome restoration, square-root-free Hadamard & Bell entanglement, Clifford stabilizers, 2-qubit Deutsch-Jozsa interference.
 - [`CavitySpinorsAndRunningCoupling.md`](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) — Laws 26, 27, 27b, 28, 29: Jaynes-Cummings Rabi splitting, bispinor boost chain, chiral grade-5 projectors & Weyl spread persistence, spinor shear coupling, vacuum polarization.
 
-### Particle, Gravity & Empirical Benchmarks
-- [`ParticleNuclearLaws.md`](Library/Wiki/ParticleNuclearLaws.md) — Laws 41–51: Chiral anomaly, Higgs mass, CKM unitarity, Jarlskog CP, PMNS neutrino oscillation, QCD string/Regge, baryogenesis, triple-alpha, Iron-56 binding, homochirality, Oregonator.
-- [`GravityCosmologyLaws.md`](Library/Wiki/GravityCosmologyLaws.md) — Laws 52–60: Degeneracy collapse hierarchy, Kerr Penrose, Hawking-Page, Hawking radiation, Page curve, holographic bound, Ryu-Takayanagi, DeWitt supermetric & Wheeler-DeWitt constraint, cosmic genesis & `3+1D` freeze-out.
-- [`EmpiricalBenchmarkSpec.md`](Library/Wiki/EmpiricalBenchmarkSpec.md) — CODATA 2022, PDG 2024, and Planck 2018 exact rational intervals + `idris2-QuickCheck` property tests.
+### Particle Physics, Nuclear Binding & Chemical Chirality (`Library/Wiki/Particle/`)
+- [`ElectroweakAndFlavor.md`](Library/Wiki/Particle/ElectroweakAndFlavor.md) — Laws 41, 42, 42b, 43, 44, 45: Chiral anomaly & Atiyah–Singer topological index, Higgs minimum & W boson mass, 1-loop Schwinger magnetic anomaly, CKM & PMNS MagicBox unitarity, Jarlskog CP invariant.
+- [`ConfinementHadronsAndScattering.md`](Library/Wiki/Particle/ConfinementHadronsAndScattering.md) — Laws 46, 46b, 46c, 46d: QCD string tension & Regge linearity, `SU(3)` color-singlet confinement & equilateral spread, constituent multiquark valence (`X(3872)`, `P_c^+`), universal Mandelstam sum & 2D/3D spatial buckling.
+- [`NucleosynthesisAndChirality.md`](Library/Wiki/Particle/NucleosynthesisAndChirality.md) — Laws 47, 48, 48b, 49, 49b, 50, 51: Constructive baryogenesis, triple-alpha & alpha-ladder nucleosynthesis (`C-12 -> Mg-24`), Iron-56 peak binding & cubic shell `PolyNumber`, L/D homochirality, Oregonator switch.
+
+### Gravity, Holography & Cosmic Genesis (`Library/Wiki/Gravity/`)
+- [`CompactObjectsAndHorizons.md`](Library/Wiki/Gravity/CompactObjectsAndHorizons.md) — Laws 52, 53, 54, 55: Degeneracy collapse hierarchy, Kerr Penrose extraction, Hawking–Page topological crossover, Hawking evaporation conservation.
+- [`HolographyAndSpinNetworks.md`](Library/Wiki/Gravity/HolographyAndSpinNetworks.md) — Laws 56, 57, 57b, 58, 58b: Unitary Page entropy curve, holographic saturation, relativistic `(3+1)D` fluid stress-energy trace, homologous entanglement cuts, spin-edge triad admissibility & area-preserving rewiring.
+- [`QuantumCosmologyAndGenesis.md`](Library/Wiki/Gravity/QuantumCosmologyAndGenesis.md) — Laws 59, 59b, 60, 60b: DeWitt supermetric & Wheeler–DeWitt constraint, cosmological sparse `Space 1` wave light-cone, cosmic genesis (`0 = +amp - amp`) & `3+1D` freeze-out, slow-roll cosmic inflation (`n_s`, `r`).
+
+### Empirical Benchmarks
+- [`EmpiricalBenchmarkSpec.md`](Library/Wiki/EmpiricalBenchmarkSpec.md) — 10 CODATA 2022, PDG 2024, Fermilab, and Planck 2018 exact rational intervals + 10 `idris2-QuickCheck` property tests.
 
 ---
 
-## Complete 80-Law Catalog
+## Complete 90-Law Catalog
 
 | # | Physics Law | Core Algebraic Expression | Module | `QTT 0` Witness | Chapter |
 | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -97,26 +105,26 @@ FinSc-Action-Dynamics (Layer 5: 80 Constructive Laws of Physics + Empirical Benc
 | 38 | Flux Quantization & Josephson Phase | `n * Phi_0`, `(phi + 2V) mod period` | `CondensedAndLattice` | `prfLaw38_FluxQuantizationAndJosephsonPeriodicity` | [Supercond. & Fluids](Library/Wiki/Condensed/SuperconductivityAndFluids.md) |
 | 39 | BCS Superconducting Gap & Saving | `bcsPairingGap`, `-dos * gap^2 / 2` | `CondensedAndLattice` | `prfLaw39_BCSGapAndNegativeCondensationEnergy` | [Supercond. & Fluids](Library/Wiki/Condensed/SuperconductivityAndFluids.md) |
 | 40 | D2Q9 Lattice Fluid Conservation | `d2q9Mass`, `d2q9Momentum` | `CondensedAndLattice` | `prfLaw40_D2Q9LatticeFluidMassMomentumConservation` | [Supercond. & Fluids](Library/Wiki/Condensed/SuperconductivityAndFluids.md) |
-| 41 | Chiral Anomaly & Atiyah-Singer Index | `nL - nR = Q_top`, `tr(gradeFlip5) = 0` | `ParticleAndNuclear` | `prfLaw41_ChiralAnomalyAndAtiyahSingerIndex` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 42 | Higgs Vacuum Minimum & W Boson Mass | `lam (phi^2 - v^2/2)^2`, `g^2 v^2 / 4` | `ParticleAndNuclear` | `prfLaw42_HiggsVacuumMinimumAndWBosonMass` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 43 | CKM Quark Mixing Unitarity | `isMagicBoxOn dom 10000 ckmProbabilityBox` | `ParticleAndNuclear` | `prfLaw43_CKMFlavorUnitarityMagicBox` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 44 | Jarlskog CP-Violation Invariant | `3 : 100000 > 0` | `ParticleAndNuclear` | `prfLaw44_JarlskogCPViolationStrictlyPositive` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 45 | Neutrino PMNS Oscillation Conservation | `isMagicBoxOn dom 9 pmnsStepMatrix` | `ParticleAndNuclear` | `prfLaw45_NeutrinoOscillationProbabilityConservation` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 46 | QCD String Tension & Regge Linearity | `sigma * r`, `J ~ M^2` | `ParticleAndNuclear` | `prfLaw46_QCDStringTensionAndReggeTrajectoryLinearity` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 47 | Constructive Baryogenesis | `annihilateBaryonPairs` -> `2 * min` photons | `ParticleAndNuclear` | `prfLaw47_BaryogenesisChargeAndQuantaConservation` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 48 | Triple-Alpha Nucleosynthesis | `3 He-4 -> C-12` (`12` nucleons) | `ParticleAndNuclear` | `prfLaw48_TripleAlphaCarbon12NucleonBalance` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 49 | Iron-56 Peak Nuclear Binding | `nuclearBindingPerNucleon 26 56` peak | `ParticleAndNuclear` | `prfLaw49_Iron56PeakBindingDominance` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 50 | Macromolecular Homochirality | `negateBox` (`PosBit <-> NegBit`), `-18` peptide | `ParticleAndNuclear` | `prfLaw50_HomochiralityInversionAndPeptideCondensation` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 51 | Oregonator Chemical Oscillation | `stepOregonator` autocatalytic switch | `ParticleAndNuclear` | `prfLaw51_OregonatorAutocatalyticOscillationSwitch` | [Particle & Nuclear](Library/Wiki/ParticleNuclearLaws.md) |
-| 52 | Degeneracy Collapse Hierarchy | `degeneracySupportMargin`, `compactStarRegime` | `GravityAndCosmology` | `prfLaw52_ChandrasekharAndTOVCollapseHierarchy` | [Gravity & Cosmo.](Library/Wiki/GravityCosmologyLaws.md) |
-| 53 | Kerr Ergosphere & Penrose Extraction | `M^2 - a^2`, `r_E = 2M`, `-E_cap > 0` | `GravityAndCosmology` | `prfLaw53_KerrErgosphereAndPenroseExtraction` | [Gravity & Cosmo.](Library/Wiki/GravityCosmologyLaws.md) |
-| 54 | Hawking-Page AdS Phase Transition | `(T_HP - T) * scale < 0` | `GravityAndCosmology` | `prfLaw54_HawkingPageThermalToBlackHoleCrossover` | [Gravity & Cosmo.](Library/Wiki/GravityCosmologyLaws.md) |
-| 55 | Hawking Horizon Evaporation | `T_H = 1 / (2 Area)`, `M + E_rad = const` | `GravityAndCosmology` | `prfLaw55_HawkingEvaporationMassRadiationConservation` | [Gravity & Cosmo.](Library/Wiki/GravityCosmologyLaws.md) |
-| 56 | Unitary Page Entropy Curve | `min t (N - t)` | `GravityAndCosmology` | `prfLaw56_UnitaryPageCurveEndpointsAndSymmetry` | [Gravity & Cosmo.](Library/Wiki/GravityCosmologyLaws.md) |
-| 57 | Bekenstein-Hawking Holographic Bound | `6 L^2` bulk saturation | `GravityAndCosmology` | `prfLaw57_BekensteinHawkingHolographicSaturation` | [Gravity & Cosmo.](Library/Wiki/GravityCosmologyLaws.md) |
-| 58 | Ryu-Takayanagi Entanglement Area | `min subLen (totalLen - subLen)` | `GravityAndCosmology` | `prfLaw58_RyuTakayanagiComplementarityAndSubadditivity` | [Gravity & Cosmo.](Library/Wiki/GravityCosmologyLaws.md) |
-| 59 | DeWitt Supermetric & Wheeler-DeWitt | `scaledDeWittSupermetric`, `H_total = 0` | `GravityAndCosmology` | `prfLaw59_DeWittSupermetricAndWheelerDeWittZeroConstraint` | [Gravity & Cosmo.](Library/Wiki/GravityCosmologyLaws.md) |
-| 60 | Cosmic Genesis & `3+1D` Freeze-Out | `vacuumSplitRoot0D` -> `freezeHereditaryEpoch0D` | `GravityAndCosmology` | `prfLaw60_VacuumSplitZeroSumGenesis` + live `3+1D` check | [Gravity & Cosmo.](Library/Wiki/GravityCosmologyLaws.md) |
+| 41 | Chiral Anomaly & Atiyah-Singer Index | `nL - nR = Q_top`, `tr(gradeFlip5) = 0` | `ParticleAndNuclear` | `prfLaw41_ChiralAnomalyAndAtiyahSingerIndex` | [Electroweak & Flavor](Library/Wiki/Particle/ElectroweakAndFlavor.md) |
+| 42 | Higgs Vacuum, W Mass & Schwinger Anomaly | `lam (phi^2 - v^2/2)^2`, `alpha / (2 pi)` | `ParticleAndNuclear` | `prfLaw42_HiggsVacuumMinimumAndWBosonMass`, `prfLaw42b_SchwingerMagneticAnomalyAndFermilabConsistency` | [Electroweak & Flavor](Library/Wiki/Particle/ElectroweakAndFlavor.md) |
+| 43 | CKM Quark Mixing Unitarity | `isMagicBoxOn dom 10000 ckmProbabilityBox` | `ParticleAndNuclear` | `prfLaw43_CKMFlavorUnitarityMagicBox` | [Electroweak & Flavor](Library/Wiki/Particle/ElectroweakAndFlavor.md) |
+| 44 | Jarlskog CP-Violation Invariant | `3 : 100000 > 0` | `ParticleAndNuclear` | `prfLaw44_JarlskogCPViolationStrictlyPositive` | [Electroweak & Flavor](Library/Wiki/Particle/ElectroweakAndFlavor.md) |
+| 45 | Neutrino PMNS Oscillation Conservation | `isMagicBoxOn dom 9 pmnsStepMatrix` | `ParticleAndNuclear` | `prfLaw45_NeutrinoOscillationProbabilityConservation` | [Electroweak & Flavor](Library/Wiki/Particle/ElectroweakAndFlavor.md) |
+| 46 | QCD Confinement, Multiquarks & Mandelstam | `isColorSingletBox`, `netValenceFlavor`, `s+t+u = sum p_i^2` | `ParticleAndNuclear` | `prfLaw46_QCDStringTensionAndReggeTrajectoryLinearity`, `prfLaw46b_ColorSingletConfinementAndTripleSpreadClosure`, `prfLaw46c_MultiquarkValenceTetraquarkAndPentaquark`, `prfLaw46d_UniversalMandelstamSumAndSpatialBuckling` | [Confinement & Scattering](Library/Wiki/Particle/ConfinementHadronsAndScattering.md) |
+| 47 | Constructive Baryogenesis | `annihilateBaryonPairs` -> `2 * min` photons | `ParticleAndNuclear` | `prfLaw47_BaryogenesisChargeAndQuantaConservation` | [Nucleosynthesis & Chirality](Library/Wiki/Particle/NucleosynthesisAndChirality.md) |
+| 48 | Triple-Alpha & Alpha-Ladder Nucleosynthesis | `3 He-4 -> C-12`, `fuseAlphaSteps` (`C-12 -> Mg-24`) | `ParticleAndNuclear` | `prfLaw48_TripleAlphaCarbon12NucleonBalance`, `prfLaw48b_AlphaLadderNucleosynthesisAndIsospinBalance` | [Nucleosynthesis & Chirality](Library/Wiki/Particle/NucleosynthesisAndChirality.md) |
+| 49 | Iron-56 Peak & Cubic Shell `PolyNumber` | `nuclearBindingPerNucleon 26 56`, `nuclearShellBindingPoly` | `ParticleAndNuclear` | `prfLaw49_Iron56PeakBindingDominance`, `prfLaw49b_NuclearShellBindingPolyAndMarginalSeparation` | [Nucleosynthesis & Chirality](Library/Wiki/Particle/NucleosynthesisAndChirality.md) |
+| 50 | Macromolecular Homochirality | `negateBox` (`PosBit <-> NegBit`), `-18` peptide | `ParticleAndNuclear` | `prfLaw50_HomochiralityInversionAndPeptideCondensation` | [Nucleosynthesis & Chirality](Library/Wiki/Particle/NucleosynthesisAndChirality.md) |
+| 51 | Oregonator Chemical Oscillation | `stepOregonator` autocatalytic switch | `ParticleAndNuclear` | `prfLaw51_OregonatorAutocatalyticOscillationSwitch` | [Nucleosynthesis & Chirality](Library/Wiki/Particle/NucleosynthesisAndChirality.md) |
+| 52 | Degeneracy Collapse Hierarchy | `degeneracySupportMargin`, `compactStarRegime` | `GravityAndCosmology` | `prfLaw52_ChandrasekharAndTOVCollapseHierarchy` | [Compact Objects & Horizons](Library/Wiki/Gravity/CompactObjectsAndHorizons.md) |
+| 53 | Kerr Ergosphere & Penrose Extraction | `M^2 - a^2`, `r_E = 2M`, `-E_cap > 0` | `GravityAndCosmology` | `prfLaw53_KerrErgosphereAndPenroseExtraction` | [Compact Objects & Horizons](Library/Wiki/Gravity/CompactObjectsAndHorizons.md) |
+| 54 | Hawking-Page AdS Phase Transition | `(T_HP - T) * scale < 0` | `GravityAndCosmology` | `prfLaw54_HawkingPageThermalToBlackHoleCrossover` | [Compact Objects & Horizons](Library/Wiki/Gravity/CompactObjectsAndHorizons.md) |
+| 55 | Hawking Horizon Evaporation | `T_H = 1 / (2 Area)`, `M + E_rad = const` | `GravityAndCosmology` | `prfLaw55_HawkingEvaporationMassRadiationConservation` | [Compact Objects & Horizons](Library/Wiki/Gravity/CompactObjectsAndHorizons.md) |
+| 56 | Unitary Page Entropy Curve | `min t (N - t)` | `GravityAndCosmology` | `prfLaw56_UnitaryPageCurveEndpointsAndSymmetry` | [Holography & Spin Networks](Library/Wiki/Gravity/HolographyAndSpinNetworks.md) |
+| 57 | Holographic Bound & `(3+1)D` Fluid Stress Trace | `6 L^2`, `stressEnergyTrace4D` (`rho - 3P = 0`) | `GravityAndCosmology` | `prfLaw57_BekensteinHawkingHolographicSaturation`, `prfLaw57b_RelativisticFluidStressAndRadiationTraceZero` | [Holography & Spin Networks](Library/Wiki/Gravity/HolographyAndSpinNetworks.md) |
+| 58 | Entanglement Cuts & Spin-Network Rewiring | `minimalBoundaryCut`, `isAdmissibleSpinTriad`, `isMagicBoxOn` | `GravityAndCosmology` | `prfLaw58_RyuTakayanagiComplementarityAndSubadditivity`, `prfLaw58b_SpinTriadAdmissibilityAndAreaRewiringConservation` | [Holography & Spin Networks](Library/Wiki/Gravity/HolographyAndSpinNetworks.md) |
+| 59 | DeWitt Supermetric & Cosmological Wave Stencil | `scaledDeWittSupermetric`, `evolveCosmologicalWave1D` | `GravityAndCosmology` | `prfLaw59_DeWittSupermetricAndWheelerDeWittZeroConstraint`, `prfLaw59b_CosmologicalWaveLightConeAndReversibility` | [Quantum Cosmology & Genesis](Library/Wiki/Gravity/QuantumCosmologyAndGenesis.md) |
+| 60 | Cosmic Genesis (`3+1D`) & Slow-Roll Inflation | `freezeHereditaryEpoch0D`, `slowRollSpectralIndexProp` | `GravityAndCosmology` | `prfLaw60_VacuumSplitZeroSumGenesis`, `prfLaw60b_SlowRollInflationPlanckConsistency` + live `3+1D` | [Quantum Cosmology & Genesis](Library/Wiki/Gravity/QuantumCosmologyAndGenesis.md) |
 
 ## Building & Running
 

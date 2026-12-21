@@ -17,8 +17,12 @@ import Wiki.Quantum.CavitySpinorsAndRunningCoupling
 import Wiki.Condensed.LatticeGaugeAndColorAlgebra
 import Wiki.Condensed.QuantumHallAndStringDefects
 import Wiki.Condensed.SuperconductivityAndFluids
-import Wiki.ParticleNuclearLaws
-import Wiki.GravityCosmologyLaws
+import Wiki.Particle.ElectroweakAndFlavor
+import Wiki.Particle.ConfinementHadronsAndScattering
+import Wiki.Particle.NucleosynthesisAndChirality
+import Wiki.Gravity.CompactObjectsAndHorizons
+import Wiki.Gravity.HolographyAndSpinNetworks
+import Wiki.Gravity.QuantumCosmologyAndGenesis
 import Wiki.EmpiricalBenchmarkSpec
 
 %default total
@@ -27,7 +31,7 @@ covering
 main : IO ()
 main = do
   putStrLn "========================================================"
-  putStrLn "  FINSC-ACTION-DYNAMICS: 80 LAWS OF PHYSICS WIKI SUITE  "
+  putStrLn "  FINSC-ACTION-DYNAMICS: 90 LAWS OF PHYSICS WIKI SUITE  "
   putStrLn "========================================================"
   let reports : List (Bool, List String)
       reports =
@@ -46,15 +50,19 @@ main = do
         , auditLatticeGaugeAndColorAlgebra
         , auditQuantumHallAndStringDefects
         , auditSuperconductivityAndFluids
-        , auditParticleNuclearLaws
-        , auditGravityCosmologyLaws
+        , auditElectroweakAndFlavor
+        , auditConfinementHadronsAndScattering
+        , auditNucleosynthesisAndChirality
+        , auditCompactObjectsAndHorizons
+        , auditHolographyAndSpinNetworks
+        , auditQuantumCosmologyAndGenesis
         , auditEmpiricalCatalog
         ]
   traverse_ (\(_, lns) => traverse_ putStrLn lns) reports
   qcOk <- runQuickCheckPhysicsProps
   putStrLn ("  [QuickCheck] Randomized physics law properties: " ++ show qcOk)
   if all Builtin.fst reports && qcOk
-    then putStrLn "ALL 80 LAWS OF PHYSICS & EMPIRICAL BENCHMARKS PASSED"
+    then putStrLn "ALL 90 LAWS OF PHYSICS & EMPIRICAL BENCHMARKS PASSED"
     else do
       putStrLn "FINSC-ACTION-DYNAMICS WIKI SUITE FAILED"
       exitFailure
