@@ -20,8 +20,12 @@ modules = Wiki.Mechanics.VariationalAndSymplectic
         , Wiki.Electromagnetism.PotentialsGaugeAndDuality
         , Wiki.Electromagnetism.RelativisticFieldsAndOptics
         , Wiki.Electromagnetism.DispersionCavitiesAndPlasma
-        , Wiki.ThermodynamicsInfoLaws
-        , Wiki.QuantumSpinLaws
+        , Wiki.Thermodynamics.FreeEnergyAndEntropicArrow
+        , Wiki.Thermodynamics.FluctuationsAndPartitions
+        , Wiki.Thermodynamics.InformationAndRenormalization
+        , Wiki.Quantum.BornCoherenceAndNoCloning
+        , Wiki.Quantum.GatesStabilizersAndOracles
+        , Wiki.Quantum.CavitySpinorsAndRunningCoupling
         , Wiki.Condensed.LatticeGaugeAndColorAlgebra
         , Wiki.Condensed.QuantumHallAndStringDefects
         , Wiki.Condensed.SuperconductivityAndFluids

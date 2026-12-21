@@ -9,7 +9,7 @@ Gauge invariance, linear boundary flux transport, color-charge Lie brackets, and
 
 ## 2. `Fin 3` Traceless Color-Generator Algebra (`SU(3)`) & Plaquette Flux (Laws 30c, 31, 32)
 
-The eight `Fin 3` generators `su3GeneratorBox` ($\lambda_1 \dots \lambda_8$) are all traceless (`traceNested == 0`) and satisfy exact `commutatorNested` closure ($[\lambda_1, \lambda_2] = 2 \lambda_3$, $[\lambda_1, \lambda_3] = 2 \lambda_2$, $[\lambda_4, \lambda_5] = \lambda_3 + \lambda_8$, $[\lambda_6, \lambda_7] = \lambda_8 - \lambda_3$). On $T^2$ plaquettes, `quantizedPlaquetteFlux` is invariant under subdivision, while `parityOddPhotonMass` reverses sign under $k \mapsto -k$.
+The eight `Fin 3` generators `su3GeneratorBox` ($\lambda_1 \dots \lambda_8$) are all traceless (`traceNested == 0`) and satisfy exact `commutatorNested` closure ($[\lambda_1, \lambda_2] = 2 \lambda_3$, $[\lambda_1, \lambda_3] = 2 \lambda_2$, $[\lambda_4, \lambda_5] = \lambda_3 + \lambda_8$, $[\lambda_6, \lambda_7] = \lambda_8 - \lambda_3$). On $T^2$ plaquettes, `quantizedPlaquetteFlux` computes the topological first Chern number invariant under subdivision, while `parityOddPhotonMass` reverses sign under $k \mapsto -k$.
 
 ```idris
 module Wiki.Condensed.LatticeGaugeAndColorAlgebra

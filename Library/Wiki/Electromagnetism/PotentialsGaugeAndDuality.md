@@ -8,11 +8,11 @@ Local electromagnetic energy density $u = E^2 + B^2$ updates conservatively by s
 
 ## 2. Potential Drop, Plaquette Gauge Invariance & Solenoidal Closure (Law 9b)
 
-Shifting every directed link $(u, v)$ by a scalar potential difference $\phi_v - \phi_u$ (`shiftLinksByPotential`) leaves any closed loop sum `loopLinkSum` strictly invariant because interior terms cancel pairwise ($[+\phi_v, -\phi_v] = []$). Similarly, summing antisymmetric magnetic fluxes over all four oriented triangular faces of a closed tetrahedron yields `0` (no magnetic monopoles), while `faradayLoopEMFProp` gives exact rational Faraday induction $-\Delta \Phi / \Delta t$.
+Shifting every directed link $(u, v)$ by a scalar potential difference $\phi_v - \phi_u$ (`shiftLinksByPotential`) leaves any closed loop sum `loopLinkSum` strictly invariant because interior terms cancel pairwise ($[+\phi_v, -\phi_v] = []$). In discrete exterior calculus terms, `potentialDrop` acts as the $0$-cochain coboundary $d_0 \phi$, `loopLinkSum` evaluates the $2$-cell circulation $F = d_1 A$, and gauge invariance realizes coboundary nilpotency $d^2 = 0$ ($d_1(A + d_0 \phi) = d_1 A$). Similarly, summing antisymmetric magnetic fluxes over all four oriented triangular faces of a closed tetrahedron realizes $\partial^2 = 0$ / Stokes' theorem and yields `0` (no magnetic monopoles), while `faradayLoopEMFProp` gives exact rational Faraday induction $-\Delta \Phi / \Delta t$.
 
 ## 3. Electric–Magnetic Quarter-Turn Duality (Law 9c)
 
-The channel rotation $(E, B) \mapsto (-B, E)$ (`emDualTurn`) squares to $(-E, -B)$, returns to $(E, B)$ in four steps, and preserves total field quadrance $(E \cdot E) + (B \cdot B)$ identically.
+The channel rotation $(E, B) \mapsto (-B, E)$ (`emDualTurn`)—corresponding to the discrete Hodge star ($\star$) electric–magnetic duality—squares to $(-E, -B)$, returns to $(E, B)$ in four steps, and preserves total field quadrance $(E \cdot E) + (B \cdot B)$ identically.
 
 ```idris
 module Wiki.Electromagnetism.PotentialsGaugeAndDuality

@@ -48,6 +48,23 @@ prop_dielectricInterfaceDet n1 n2 =
       y = MkBoxInt n2
   in detOn (finSupportBox 2) (dielectricInterfaceNested x y) == 4 * x * y
 
+public export
+prop_freeEnergyPolyMatchesDirect : Integer -> Integer -> Integer -> Bool
+prop_freeEnergyPolyMatchesDirect u s t =
+  let uB = MkBoxInt u
+      sB = MkBoxInt s
+      tB = MkBoxInt t
+      p  = freeEnergyTempPoly uB sB
+  in evalPolyAt p tB ==
+     helmholtzFreeEnergyBox tB (singletonBox (the (Fin 1) FZ) uB)
+       (singletonBox (the (Fin 1) FZ) sB) (singletonBox (the (Fin 1) FZ) 1)
+
+public export
+prop_hadamardDoubleScale : Integer -> Integer -> Bool
+prop_hadamardDoubleScale a b =
+  let v : Box BoxInt (Fin 2); v = fromSeqBox {n = 2} [MkBoxInt a, MkBoxInt b]
+  in actNestedR hadamardBox2 (actNestedR hadamardBox2 v) == scaleM (MkBoxInt 2) v
+
 export
 runQuickCheckPhysicsProps : IO Bool
 runQuickCheckPhysicsProps = do
@@ -56,8 +73,11 @@ runQuickCheckPhysicsProps = do
   let r3 = qc3 prop_empiricalIntervalValid
   let r4 = qc3 prop_emDualQuadranceInvariant
   let r5 = qc2 prop_dielectricInterfaceDet
+  let r6 = qc3 prop_freeEnergyPolyMatchesDirect
+  let r7 = qc2 prop_hadamardDoubleScale
   pure ((r1.pass == Just True) && (r2.pass == Just True) && (r3.pass == Just True) &&
-        (r4.pass == Just True) && (r5.pass == Just True))
+        (r4.pass == Just True) && (r5.pass == Just True) && (r6.pass == Just True) &&
+        (r7.pass == Just True))
 
 public export
 auditEmpiricalCatalog : (Bool, List String)

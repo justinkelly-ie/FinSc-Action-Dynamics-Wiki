@@ -8,8 +8,12 @@ import Wiki.Mechanics.ToroidalAndGalacticDynamics
 import Wiki.Electromagnetism.PotentialsGaugeAndDuality
 import Wiki.Electromagnetism.RelativisticFieldsAndOptics
 import Wiki.Electromagnetism.DispersionCavitiesAndPlasma
-import Wiki.ThermodynamicsInfoLaws
-import Wiki.QuantumSpinLaws
+import Wiki.Thermodynamics.FreeEnergyAndEntropicArrow
+import Wiki.Thermodynamics.FluctuationsAndPartitions
+import Wiki.Thermodynamics.InformationAndRenormalization
+import Wiki.Quantum.BornCoherenceAndNoCloning
+import Wiki.Quantum.GatesStabilizersAndOracles
+import Wiki.Quantum.CavitySpinorsAndRunningCoupling
 import Wiki.Condensed.LatticeGaugeAndColorAlgebra
 import Wiki.Condensed.QuantumHallAndStringDefects
 import Wiki.Condensed.SuperconductivityAndFluids
@@ -23,7 +27,7 @@ covering
 main : IO ()
 main = do
   putStrLn "========================================================"
-  putStrLn "  FINSC-ACTION-DYNAMICS: 70 LAWS OF PHYSICS WIKI SUITE  "
+  putStrLn "  FINSC-ACTION-DYNAMICS: 80 LAWS OF PHYSICS WIKI SUITE  "
   putStrLn "========================================================"
   let reports : List (Bool, List String)
       reports =
@@ -33,8 +37,12 @@ main = do
         , auditPotentialsGaugeAndDuality
         , auditRelativisticFieldsAndOptics
         , auditDispersionCavitiesAndPlasma
-        , auditThermodynamicsInfoLaws
-        , auditQuantumSpinLaws
+        , auditFreeEnergyAndEntropicArrow
+        , auditFluctuationsAndPartitions
+        , auditInformationAndRenormalization
+        , auditBornCoherenceAndNoCloning
+        , auditGatesStabilizersAndOracles
+        , auditCavitySpinorsAndRunningCoupling
         , auditLatticeGaugeAndColorAlgebra
         , auditQuantumHallAndStringDefects
         , auditSuperconductivityAndFluids
@@ -46,7 +54,7 @@ main = do
   qcOk <- runQuickCheckPhysicsProps
   putStrLn ("  [QuickCheck] Randomized physics law properties: " ++ show qcOk)
   if all Builtin.fst reports && qcOk
-    then putStrLn "ALL 70 LAWS OF PHYSICS & EMPIRICAL BENCHMARKS PASSED"
+    then putStrLn "ALL 80 LAWS OF PHYSICS & EMPIRICAL BENCHMARKS PASSED"
     else do
       putStrLn "FINSC-ACTION-DYNAMICS WIKI SUITE FAILED"
       exitFailure

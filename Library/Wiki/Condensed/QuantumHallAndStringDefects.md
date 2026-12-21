@@ -4,8 +4,8 @@ Quantum Hall quantization, $\mathbb{Z}_2$ string-net endpoint annihilation, and 
 
 ## 1. Bulk $\mathbb{Z}_2$ Parity & String Endpoint Annihilation (Laws 33 & 34)
 
-- **Bulk–Edge Correspondence:** `edgeChannelsFromBulkZ2` maps a `MultisetBit` bulk index directly to protected edge conductance channels.
-- **Toric String Endpoints:** Accumulating oriented lattice edges in `Box MultisetBit (Space 2)` (`z2StringEndpoints`) automatically cancels shared interior vertices via `OneBit + OneBit = EmptyBit`, leaving 2 endpoint defects for an open string and `BoxLeaf` for any closed loop.
+- **Bulk–Edge Correspondence:** `edgeChannelsFromBulkZ2` maps a `MultisetBit` bulk $\mathbb{Z}_2$ topological-insulator index directly to protected edge conductance channels.
+- **Toric String Endpoints:** Accumulating oriented lattice edges in `Box MultisetBit (Space 2)` (`z2StringEndpoints`) computes the $\mathbb{Z}_2$ homology boundary $\partial$ of 1-chains: shared interior vertices cancel via `OneBit + OneBit = EmptyBit`, leaving 2 endpoint defects for an open string and `BoxLeaf` ($\partial \text{loop} = 0$) for any closed loop.
 
 ## 2. Fractional Quantum Hall & Dissipationless Hall Viscosity (Laws 35 & 36)
 

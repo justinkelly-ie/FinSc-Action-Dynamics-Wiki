@@ -1,0 +1,47 @@
+# Cavity QED, Relativistic Spinors, Chiral Projectors & Running Coupling (Laws 26–29)
+
+Cavity doublet splitting, Lorentz boost chains, chiral spinor projectors, metric-shear coupling, and UV coupling growth are expressed in `dihedron`, `gradeFlip5`, and `Proportion` arithmetic.
+
+## 1. Jaynes–Cummings Doublet & Dihedron Boost Chains (Laws 26 & 27)
+
+`rabiSplitting g n = 2 g (n + 1)` matches the `jaynesCummingsDoublet` gap exactly, while `collapseDihedronBoostChain` multiplies `2 x 2` boost determinants multiplicatively.
+
+## 2. Chiral Grade-5 Projectors & Universal Weyl Spread Persistence (Law 27b)
+
+Scaled chiral projectors $P_L = I_4 - \gamma_5$ (`chiralProjLeft`) and $P_R = I_4 + \gamma_5$ (`chiralProjRight`) satisfy $P_L + P_R = 2 I_4$, mutual orthogonality $P_L P_R = 0$, and $P_L^2 = 2 P_L$. Over the polynomial ring `Box BoxInt (Space 3)`, `companionSpreadMatrix x y` scales pure Weyl states universally by $(2(x^2 - y^2), x^2 + y^2)$.
+
+## 3. Gauge-Covariant Shear Coupling & UV Screening (Laws 28 & 29)
+
+`spinorShearInteraction` contracts spinor currents with `ttMetricShearBox`, and `runningFineStructureProp` computes rational one-loop screening above $\alpha_0$.
+
+```idris
+module Wiki.Quantum.CavitySpinorsAndRunningCoupling
+
+import FinScActionDynamics
+
+%default total
+
+public export
+checkCavitySpinorsAndRunningCoupling : Bool
+checkCavitySpinorsAndRunningCoupling =
+  law26JaynesCummingsOk &&
+  law27BispinorBoostOk &&
+  law27bChiralProjectorsAndWeylBoostOk &&
+  law28GaugeSpinorShearOk &&
+  law29VacuumPolOk
+
+public export
+0 prfWikiCavitySpinorsAndRunningCoupling :
+  Wiki.Quantum.CavitySpinorsAndRunningCoupling.checkCavitySpinorsAndRunningCoupling = True
+prfWikiCavitySpinorsAndRunningCoupling = Refl
+
+public export
+auditCavitySpinorsAndRunningCoupling : (Bool, List String)
+auditCavitySpinorsAndRunningCoupling =
+  let ok = checkCavitySpinorsAndRunningCoupling
+  in (ok,
+      [ "[Quantum 3/3] Cavity QED, Chiral Spinors & Running Coupling: " ++ show ok
+      , "  - Chiral grade-5 projectors & universal Weyl spread persistence: True"
+      , "  - Jaynes-Cummings Rabi splitting, spinor shear & UV screening: True"
+      ])
+```

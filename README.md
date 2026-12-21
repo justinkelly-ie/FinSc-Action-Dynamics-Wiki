@@ -1,4 +1,4 @@
-# FinSc-Action-Dynamics-Wiki: The 70 Laws of Physics & Empirical Benchmarks
+# FinSc-Action-Dynamics-Wiki: The 80 Laws of Physics & Empirical Benchmarks
 
 Literate Idris 2 verification suite and reference catalog for **Layer 5 `FinSc-Action-Dynamics`**, built on the 4-layer core stack (`FinSc-Box -> FinSc-SpaceTime -> FinSc-Lens -> FinSc-Physics`).
 
@@ -15,7 +15,7 @@ FinSc-Lens            (Layer 3: Non-Perturbing Horizons, Proportion Readouts, Bl
 FinSc-Physics         (Layer 4: Variational, GaugeSpin, Conservation)
     │
     ▼
-FinSc-Action-Dynamics (Layer 5: 70 Constructive Laws of Physics + Empirical Benchmarks)
+FinSc-Action-Dynamics (Layer 5: 80 Constructive Laws of Physics + Empirical Benchmarks)
                         └── Verified by FinSc-Action-Dynamics-Wiki (off the main build path)
 ```
 
@@ -36,16 +36,24 @@ FinSc-Action-Dynamics (Layer 5: 70 Constructive Laws of Physics + Empirical Benc
 - [`QuantumHallAndStringDefects.md`](Library/Wiki/Condensed/QuantumHallAndStringDefects.md) — Laws 33, 34, 35, 36: Bulk-edge $\mathbb{Z}_2$ parity correspondence, Kitaev toric code string endpoint annihilation, fractional quantum Hall anyons, zero-dissipation Hall viscosity.
 - [`SuperconductivityAndFluids.md`](Library/Wiki/Condensed/SuperconductivityAndFluids.md) — Laws 37, 38, 39, 40: Landauer-Büttiker multi-terminal conduction, superconducting flux quantization & Josephson phase, BCS gap & condensation energy, D2Q9 lattice fluid conservation.
 
-### Thermodynamics, Quantum, Particle, Gravity & Benchmarks
-- [`ThermodynamicsInfoLaws.md`](Library/Wiki/ThermodynamicsInfoLaws.md) — Laws 15–22: Helmholtz free energy, Jarzynski equality, Crooks reversal, Onsager reciprocity, Landauer erasure, Kraft prefix / Stern-Brocot, Callan-Symanzik / Fisher metric, RG plaquette coarse-graining.
-- [`QuantumSpinLaws.md`](Library/Wiki/QuantumSpinLaws.md) — Laws 23–29: Born rule, Bohmian potential, quantum teleportation, Jaynes-Cummings Rabi splitting, bispinor boost chain, gauge-covariant shear coupling, vacuum polarization.
+### Thermodynamics, Statistical Mechanics & Information (`Library/Wiki/Thermodynamics/`)
+- [`FreeEnergyAndEntropicArrow.md`](Library/Wiki/Thermodynamics/FreeEnergyAndEntropicArrow.md) — Laws 15, 15b, 15c: Multi-sector Helmholtz linearity, temperature-expansion `PolyNumber` & Legendre entropy derivative, monotone entropic cascade telescoping.
+- [`FluctuationsAndPartitions.md`](Library/Wiki/Thermodynamics/FluctuationsAndPartitions.md) — Laws 16, 16b, 17, 18: Jarzynski equality, subsystem partition factorization & mean-energy additivity, Crooks reversal, Onsager reciprocity.
+- [`InformationAndRenormalization.md`](Library/Wiki/Thermodynamics/InformationAndRenormalization.md) — Laws 19, 20, 21, 22, 22b: Landauer erasure, Kraft-McMillan prefix & Stern-Brocot depth, Callan-Symanzik beta & Fisher quadrance, 2x2 plaquette RG coarse-graining & cyclic work-heat balance.
+
+### Quantum Coherence, Gates & Relativistic Spinors (`Library/Wiki/Quantum/`)
+- [`BornCoherenceAndNoCloning.md`](Library/Wiki/Quantum/BornCoherenceAndNoCloning.md) — Laws 23, 23b, 23c, 24: Born rule projection, ensemble purity & magic trace channels, QTT `1` readout & algebraic no-cloning obstruction, Bohmian potential.
+- [`GatesStabilizersAndOracles.md`](Library/Wiki/Quantum/GatesStabilizersAndOracles.md) — Laws 25, 25b, 25c, 25d: Teleportation 4-syndrome restoration, square-root-free Hadamard & Bell entanglement, Clifford stabilizers, 2-qubit Deutsch-Jozsa interference.
+- [`CavitySpinorsAndRunningCoupling.md`](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) — Laws 26, 27, 27b, 28, 29: Jaynes-Cummings Rabi splitting, bispinor boost chain, chiral grade-5 projectors & Weyl spread persistence, spinor shear coupling, vacuum polarization.
+
+### Particle, Gravity & Empirical Benchmarks
 - [`ParticleNuclearLaws.md`](Library/Wiki/ParticleNuclearLaws.md) — Laws 41–51: Chiral anomaly, Higgs mass, CKM unitarity, Jarlskog CP, PMNS neutrino oscillation, QCD string/Regge, baryogenesis, triple-alpha, Iron-56 binding, homochirality, Oregonator.
 - [`GravityCosmologyLaws.md`](Library/Wiki/GravityCosmologyLaws.md) — Laws 52–60: Degeneracy collapse hierarchy, Kerr Penrose, Hawking-Page, Hawking radiation, Page curve, holographic bound, Ryu-Takayanagi, DeWitt supermetric & Wheeler-DeWitt constraint, cosmic genesis & `3+1D` freeze-out.
 - [`EmpiricalBenchmarkSpec.md`](Library/Wiki/EmpiricalBenchmarkSpec.md) — CODATA 2022, PDG 2024, and Planck 2018 exact rational intervals + `idris2-QuickCheck` property tests.
 
 ---
 
-## Complete 70-Law Catalog
+## Complete 80-Law Catalog
 
 | # | Physics Law | Core Algebraic Expression | Module | `QTT 0` Witness | Chapter |
 | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -63,21 +71,21 @@ FinSc-Action-Dynamics (Layer 5: 70 Constructive Laws of Physics + Empirical Benc
 | 12 | Casimir Parallel-Plate Force | `E(d-1) - E(d) = -d` | `ElectromagnetismAndWaves` | `prfLaw12_CasimirParallelPlateAttraction` | [Dispersion & Plasma](Library/Wiki/Electromagnetism/DispersionCavitiesAndPlasma.md) |
 | 13 | Alfvén MHD Speed & Flux Freezing | `v_A^2 = B^2 / rho`, `B * Area` | `ElectromagnetismAndWaves` | `prfLaw13_AlfvenQuadranceAndFluxFreezing` | [Dispersion & Plasma](Library/Wiki/Electromagnetism/DispersionCavitiesAndPlasma.md) |
 | 14 | Plasma Recombination Decoupling | `nFree / nTotal <= 1/1000` | `ElectromagnetismAndWaves` | `prfLaw14_PlasmaRecombinationDecoupling` | [Dispersion & Plasma](Library/Wiki/Electromagnetism/DispersionCavitiesAndPlasma.md) |
-| 15 | Multi-Sector Helmholtz Free Energy | `(U - T S) <.> cnt` | `ThermodynamicsAndInfo` | `prfLaw15_HelmholtzFreeEnergyLinearity` | [Thermo & Info](Library/Wiki/ThermodynamicsInfoLaws.md) |
-| 16 | Jarzynski Work–Free-Energy Equality | `W_diss = <W> - dF`, `homogPolyShare` | `ThermodynamicsAndInfo` | `prfLaw16_JarzynskiDissipatedWorkAndEnsembleNorm` | [Thermo & Info](Library/Wiki/ThermodynamicsInfoLaws.md) |
-| 17 | Crooks Fluctuation Path Reversal | `w_F + w_B = 0`, `q^(w_F - dF)` | `ThermodynamicsAndInfo` | `prfLaw17_CrooksFluctuationPathReversal` | [Thermo & Info](Library/Wiki/ThermodynamicsInfoLaws.md) |
-| 18 | Onsager Reciprocity & Entropy Production | `isSymNested L`, `X^T L X >= 0` | `ThermodynamicsAndInfo` | `prfLaw18_OnsagerReciprocalAndPositiveEntropyProduction` | [Thermo & Info](Library/Wiki/ThermodynamicsInfoLaws.md) |
-| 19 | Landauer Information Erasure | `eraseRegisterBits` (`E_act + E_sink` inv.) | `ThermodynamicsAndInfo` | `prfLaw19_LandauerErasureEnergyConservation` | [Thermo & Info](Library/Wiki/ThermodynamicsInfoLaws.md) |
-| 20 | Kraft Prefix & Stern-Brocot Depth | `sum c_l 2^(L-l) <= 2^L` | `ThermodynamicsAndInfo` | `prfLaw20_KraftPrefixCodeAndSternBrocotDepth` | [Thermo & Info](Library/Wiki/ThermodynamicsInfoLaws.md) |
-| 21 | Callan-Symanzik Beta & Fisher Quadrance | `rgBetaStepProp`, `fisherQuadranceSum` | `ThermodynamicsAndInfo` | `prfLaw21_CallanSymanzikBetaDragAndFisherMetric` | [Thermo & Info](Library/Wiki/ThermodynamicsInfoLaws.md) |
-| 22 | 2x2 Plaquette RG Coarse-Graining | `coarseGrainPlaquetteBox`, `isMagicBoxOn` | `ThermodynamicsAndInfo` | `prfLaw22_RGPlaquetteFluxInvariance` | [Thermo & Info](Library/Wiki/ThermodynamicsInfoLaws.md) |
-| 23 | Born-Rule Rational Projection | `bornRuleProjection` summing to `1:1` | `QuantumAndSpin` | `prfLaw23_BornRuleRationalNormalization` | [Quantum & Spin](Library/Wiki/QuantumSpinLaws.md) |
-| 24 | Bohmian Quantum Potential | `-Laplacian(R) / (2 R)` | `QuantumAndSpin` | `prfLaw24_BohmianPotentialVanishesOnUniformAmplitude` | [Quantum & Spin](Library/Wiki/QuantumSpinLaws.md) |
-| 25 | Quantum Teleportation 4-Syndrome | `bellCorrectionMatrix` involutions | `QuantumAndSpin` | `prfLaw25_QuantumTeleportationAllFourSyndromes` | [Quantum & Spin](Library/Wiki/QuantumSpinLaws.md) |
-| 26 | Jaynes-Cummings Vacuum Rabi Splitting | `2 g (n + 1)` doublet gap | `QuantumAndSpin` | `prfLaw26_JaynesCummingsVacuumRabiSplitting` | [Quantum & Spin](Library/Wiki/QuantumSpinLaws.md) |
-| 27 | Bispinor Density & Dihedron Boost Chain | `psi <.> psi`, `collapseDihedronBoostChain` | `QuantumAndSpin` | `prfLaw27_BispinorPositiveDensityAndBoostChainDeterminant` | [Quantum & Spin](Library/Wiki/QuantumSpinLaws.md) |
-| 28 | Gauge-Covariant & Metric Shear Coupling | `dPsi - q A psi`, `ttMetricShearBox` | `QuantumAndSpin` | `prfLaw28_GaugeCovariantAndSpinorShearCoupling` | [Quantum & Spin](Library/Wiki/QuantumSpinLaws.md) |
-| 29 | Vacuum Polarization Running Coupling | `alpha0 + alpha0 q^2 / (3(N+1))` | `QuantumAndSpin` | `prfLaw29_VacuumPolarizationUVScreening` | [Quantum & Spin](Library/Wiki/QuantumSpinLaws.md) |
+| 15 | Helmholtz Free Energy, `PolyNumber` & Entropic Cascade | `(U - T S) <.> cnt`, `freeEnergyTempPoly`, `cascadeFreeEnergyDrop` | `ThermodynamicsAndInfo` | `prfLaw15_HelmholtzFreeEnergyLinearity`, `prfLaw15b_FreeEnergyPolyEvaluationAndEntropyDerivative`, `prfLaw15c_MonotoneFreeEnergyCascadeTelescoping` | [Free Energy & Entropic Arrow](Library/Wiki/Thermodynamics/FreeEnergyAndEntropicArrow.md) |
+| 16 | Jarzynski Equality & Partition Factorization | `W_diss = <W> - dF`, `meanEnergyProp (zA * zB)` | `ThermodynamicsAndInfo` | `prfLaw16_JarzynskiDissipatedWorkAndEnsembleNorm`, `prfLaw16b_PartitionFactorizationAndMeanEnergyAdditivity` | [Fluctuations & Partitions](Library/Wiki/Thermodynamics/FluctuationsAndPartitions.md) |
+| 17 | Crooks Fluctuation Path Reversal | `w_F + w_B = 0`, `q^(w_F - dF)` | `ThermodynamicsAndInfo` | `prfLaw17_CrooksFluctuationPathReversal` | [Fluctuations & Partitions](Library/Wiki/Thermodynamics/FluctuationsAndPartitions.md) |
+| 18 | Onsager Reciprocity & Entropy Production | `isSymNested L`, `X^T L X >= 0` | `ThermodynamicsAndInfo` | `prfLaw18_OnsagerReciprocalAndPositiveEntropyProduction` | [Fluctuations & Partitions](Library/Wiki/Thermodynamics/FluctuationsAndPartitions.md) |
+| 19 | Landauer Information Erasure | `eraseRegisterBits` (`E_act + E_sink` inv.) | `ThermodynamicsAndInfo` | `prfLaw19_LandauerErasureEnergyConservation` | [Info & Renormalization](Library/Wiki/Thermodynamics/InformationAndRenormalization.md) |
+| 20 | Kraft Prefix & Stern-Brocot Depth | `sum c_l 2^(L-l) <= 2^L` | `ThermodynamicsAndInfo` | `prfLaw20_KraftPrefixCodeAndSternBrocotDepth` | [Info & Renormalization](Library/Wiki/Thermodynamics/InformationAndRenormalization.md) |
+| 21 | Callan-Symanzik Beta & Fisher Quadrance | `rgBetaStepProp`, `fisherQuadranceSum` | `ThermodynamicsAndInfo` | `prfLaw21_CallanSymanzikBetaDragAndFisherMetric` | [Info & Renormalization](Library/Wiki/Thermodynamics/InformationAndRenormalization.md) |
+| 22 | 2x2 Plaquette RG & Cyclic Work–Heat Balance | `coarseGrainPlaquetteBox`, `multiBlockPlaquetteFlux`, `trajectoryEnergyChange` | `ThermodynamicsAndInfo` | `prfLaw22_RGPlaquetteFluxInvariance`, `prfLaw22b_CyclicFirstLawAndMultiBlockRGFixedPoint` | [Info & Renormalization](Library/Wiki/Thermodynamics/InformationAndRenormalization.md) |
+| 23 | Born Rule, Ensemble Coherence & No-Cloning | `bornRuleProjection`, `ensembleCoherenceDeficit`, `noCloningCrossResidual` | `QuantumAndSpin` | `prfLaw23_BornRuleRationalNormalization`, `prfLaw23b_PureVsMixedCoherenceAndTraceChannel`, `prfLaw23c_NoCloningSuperpositionObstruction` | [Born, Coherence & No-Cloning](Library/Wiki/Quantum/BornCoherenceAndNoCloning.md) |
+| 24 | Bohmian Quantum Potential | `-Laplacian(R) / (2 R)` | `QuantumAndSpin` | `prfLaw24_BohmianPotentialVanishesOnUniformAmplitude` | [Born, Coherence & No-Cloning](Library/Wiki/Quantum/BornCoherenceAndNoCloning.md) |
+| 25 | Teleportation, Bell States, Clifford & Deutsch–Jozsa | `bellCorrectionMatrix`, `hadamardBox2`, `cnotBox4`, `deutschJozsaInterference` | `QuantumAndSpin` | `prfLaw25_QuantumTeleportationAllFourSyndromes`, `prfLaw25b_HadamardInvolutionAndBellStateCreation`, `prfLaw25c_CliffordGateConjugationAndBellStabilizers`, `prfLaw25d_DeutschJozsaHadamardInterference` | [Gates, Stabilizers & Oracles](Library/Wiki/Quantum/GatesStabilizersAndOracles.md) |
+| 26 | Jaynes-Cummings Vacuum Rabi Splitting | `2 g (n + 1)` doublet gap | `QuantumAndSpin` | `prfLaw26_JaynesCummingsVacuumRabiSplitting` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
+| 27 | Bispinor Boost Chain & Chiral Projectors | `collapseDihedronBoostChain`, `chiralProjLeft`, `companionSpreadMatrix` | `QuantumAndSpin` | `prfLaw27_BispinorPositiveDensityAndBoostChainDeterminant`, `prfLaw27b_ChiralProjectorsAndUniversalWeylSpreadBoost` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
+| 28 | Gauge-Covariant & Metric Shear Coupling | `dPsi - q A psi`, `ttMetricShearBox` | `QuantumAndSpin` | `prfLaw28_GaugeCovariantAndSpinorShearCoupling` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
+| 29 | Vacuum Polarization Running Coupling | `alpha0 + alpha0 q^2 / (3(N+1))` | `QuantumAndSpin` | `prfLaw29_VacuumPolarizationUVScreening` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
 | 30 | Wilson Loop, QTT `1` Flux & `SU(3)` Color Algebra | `gaugeTransformTriangle`, `transferFluxLinear`, `su3GeneratorBox` | `CondensedAndLattice` | `prfLaw30_GaussianWilsonLoopGaugeInvariance`, `prfLaw30b_LinearBilateralFluxConservation`, `prfLaw30c_Su3TracelessGeneratorsAndCommutators` | [Lattice Gauge & Color](Library/Wiki/Condensed/LatticeGaugeAndColorAlgebra.md) |
 | 31 | Quantized Plaquette Flux on `T^2` | `quantizedPlaquetteFlux` | `CondensedAndLattice` | `prfLaw31_PlaquetteFluxQuantizationAndSubdivision` | [Lattice Gauge & Color](Library/Wiki/Condensed/LatticeGaugeAndColorAlgebra.md) |
 | 32 | Parity-Odd Chern-Simons Photon Mass | `k * e^2` parity oddness | `CondensedAndLattice` | `prfLaw32_ParityOddPhotonMassAndZeroLimit` | [Lattice Gauge & Color](Library/Wiki/Condensed/LatticeGaugeAndColorAlgebra.md) |
