@@ -2,11 +2,17 @@ module Wiki.Main
 
 import Data.List
 import System
-import Wiki.ActionMechanicsLaws
-import Wiki.ElectromagnetismWaveLaws
+import Wiki.Mechanics.VariationalAndSymplectic
+import Wiki.Mechanics.ChromogeometryAndOptics
+import Wiki.Mechanics.ToroidalAndGalacticDynamics
+import Wiki.Electromagnetism.PotentialsGaugeAndDuality
+import Wiki.Electromagnetism.RelativisticFieldsAndOptics
+import Wiki.Electromagnetism.DispersionCavitiesAndPlasma
 import Wiki.ThermodynamicsInfoLaws
 import Wiki.QuantumSpinLaws
-import Wiki.TopologyCondensedLaws
+import Wiki.Condensed.LatticeGaugeAndColorAlgebra
+import Wiki.Condensed.QuantumHallAndStringDefects
+import Wiki.Condensed.SuperconductivityAndFluids
 import Wiki.ParticleNuclearLaws
 import Wiki.GravityCosmologyLaws
 import Wiki.EmpiricalBenchmarkSpec
@@ -17,15 +23,21 @@ covering
 main : IO ()
 main = do
   putStrLn "========================================================"
-  putStrLn "  FINSC-ACTION-DYNAMICS: 60 LAWS OF PHYSICS WIKI SUITE  "
+  putStrLn "  FINSC-ACTION-DYNAMICS: 70 LAWS OF PHYSICS WIKI SUITE  "
   putStrLn "========================================================"
   let reports : List (Bool, List String)
       reports =
-        [ auditActionMechanicsLaws
-        , auditElectromagnetismWaveLaws
+        [ auditVariationalAndSymplectic
+        , auditChromogeometryAndOptics
+        , auditToroidalAndGalacticDynamics
+        , auditPotentialsGaugeAndDuality
+        , auditRelativisticFieldsAndOptics
+        , auditDispersionCavitiesAndPlasma
         , auditThermodynamicsInfoLaws
         , auditQuantumSpinLaws
-        , auditTopologyCondensedLaws
+        , auditLatticeGaugeAndColorAlgebra
+        , auditQuantumHallAndStringDefects
+        , auditSuperconductivityAndFluids
         , auditParticleNuclearLaws
         , auditGravityCosmologyLaws
         , auditEmpiricalCatalog
@@ -34,7 +46,7 @@ main = do
   qcOk <- runQuickCheckPhysicsProps
   putStrLn ("  [QuickCheck] Randomized physics law properties: " ++ show qcOk)
   if all Builtin.fst reports && qcOk
-    then putStrLn "ALL 60 LAWS OF PHYSICS & EMPIRICAL BENCHMARKS PASSED"
+    then putStrLn "ALL 70 LAWS OF PHYSICS & EMPIRICAL BENCHMARKS PASSED"
     else do
       putStrLn "FINSC-ACTION-DYNAMICS WIKI SUITE FAILED"
       exitFailure

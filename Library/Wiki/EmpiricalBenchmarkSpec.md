@@ -34,13 +34,30 @@ prop_empiricalIntervalValid a b c =
       nom = MkProportion (MkBoxInt (a + b + c - min a (min b c) - max a (max b c))) 100
   in isValidEmpiricalInterval (nom, lo, hi) && withinEmpiricalInterval nom (nom, lo, hi)
 
+public export
+prop_emDualQuadranceInvariant : Integer -> Integer -> Integer -> Bool
+prop_emDualQuadranceInvariant e0 e1 b0 =
+  let eF : Box BoxInt (Fin 2); eF = fromSeqBox {n = 2} [MkBoxInt e0, MkBoxInt e1]
+      bF : Box BoxInt (Fin 2); bF = fromSeqBox {n = 2} [MkBoxInt b0, MkBoxInt (e0 - b0)]
+  in emFieldQuadrance (emDualTurn (eF, bF)) == emFieldQuadrance (eF, bF)
+
+public export
+prop_dielectricInterfaceDet : Integer -> Integer -> Bool
+prop_dielectricInterfaceDet n1 n2 =
+  let x = MkBoxInt n1
+      y = MkBoxInt n2
+  in detOn (finSupportBox 2) (dielectricInterfaceNested x y) == 4 * x * y
+
 export
 runQuickCheckPhysicsProps : IO Bool
 runQuickCheckPhysicsProps = do
   let r1 = qc2 prop_chromoTriadIdentity
   let r2 = qc3 prop_poyntingBalance
   let r3 = qc3 prop_empiricalIntervalValid
-  pure ((r1.pass == Just True) && (r2.pass == Just True) && (r3.pass == Just True))
+  let r4 = qc3 prop_emDualQuadranceInvariant
+  let r5 = qc2 prop_dielectricInterfaceDet
+  pure ((r1.pass == Just True) && (r2.pass == Just True) && (r3.pass == Just True) &&
+        (r4.pass == Just True) && (r5.pass == Just True))
 
 public export
 auditEmpiricalCatalog : (Bool, List String)
