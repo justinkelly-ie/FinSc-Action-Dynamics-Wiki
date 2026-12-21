@@ -124,7 +124,7 @@ FinSc-Action-Dynamics (Layer 5: 90 Constructive Laws of Physics + 10 Empirical B
 | 57 | Holographic Bound & `(3+1)D` Fluid Stress Trace | `6 L^2`, `stressEnergyTrace4D` (`rho - 3P = 0`) | `GravityAndCosmology` | `prfLaw57_BekensteinHawkingHolographicSaturation`, `prfLaw57b_RelativisticFluidStressAndRadiationTraceZero` | [Holography & Spin Networks](Library/Wiki/Gravity/HolographyAndSpinNetworks.md) |
 | 58 | Entanglement Cuts & Spin-Network Rewiring | `minimalBoundaryCut`, `isAdmissibleSpinTriad`, `isMagicBoxOn` | `GravityAndCosmology` | `prfLaw58_RyuTakayanagiComplementarityAndSubadditivity`, `prfLaw58b_SpinTriadAdmissibilityAndAreaRewiringConservation` | [Holography & Spin Networks](Library/Wiki/Gravity/HolographyAndSpinNetworks.md) |
 | 59 | DeWitt Supermetric & Cosmological Wave Stencil | `scaledDeWittSupermetric`, `evolveCosmologicalWave1D` | `GravityAndCosmology` | `prfLaw59_DeWittSupermetricAndWheelerDeWittZeroConstraint`, `prfLaw59b_CosmologicalWaveLightConeAndReversibility` | [Quantum Cosmology & Genesis](Library/Wiki/Gravity/QuantumCosmologyAndGenesis.md) |
-| 60 | Cosmic Genesis (`3+1D`) & Slow-Roll Inflation | `freezeHereditaryEpoch0D`, `slowRollSpectralIndexProp` | `GravityAndCosmology` | `prfLaw60_VacuumSplitZeroSumGenesis`, `prfLaw60b_SlowRollInflationPlanckConsistency` + live `3+1D` | [Quantum Cosmology & Genesis](Library/Wiki/Gravity/QuantumCosmologyAndGenesis.md) |
+| 60 | Cosmic Genesis (`3+1D`) & Slow-Roll Inflation | `freezeUniverseEpoch0D`, `slowRollSpectralIndexProp` | `GravityAndCosmology` | `prfLaw60_VacuumSplitZeroSumGenesis`, `prfLaw60b_SlowRollInflationPlanckConsistency` + live `3+1D` | [Quantum Cosmology & Genesis](Library/Wiki/Gravity/QuantumCosmologyAndGenesis.md) |
 
 ## Building & Running
 

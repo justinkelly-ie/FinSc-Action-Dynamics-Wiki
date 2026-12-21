@@ -8,7 +8,7 @@ DeWitt supermetric symmetry, sparse `Space 1` relativistic wave propagation, par
 
 ## 2. Vacuum-Split `3+1D` Freeze-Out & Slow-Roll Inflation (Laws 60 & 60b)
 
-`vacuumSplitRoot0D` (`0 = +amp - amp`) unfolds via `freezeHereditaryEpoch0D` from `0D -> 1D -> 2D -> 3+1D` with Shape 5 relic matter (`relicSelfQuadrance > 0`, `totalMassRecBox == 0`). `slowRollSpectralIndexProp` and `tensorToScalarRatioProp` evaluate $(\varepsilon = 1/200, \eta = -1/400)$ to $n_s = 965/1000$ inside Planck 2018 `cosmicInflationSpectralIndex` with $r = 2/25 < 1/10$.
+`vacuumSplitRoot0D` (`0 = +amp - amp`) unfolds via `freezeUniverseEpoch0D` from `0D -> 1D -> 2D -> 3+1D` with bound-matter residue (`matterResidueQuadrance > 0`, `totalMassRecBox == 0`). `slowRollSpectralIndexProp` and `tensorToScalarRatioProp` evaluate $(\varepsilon = 1/200, \eta = -1/400)$ to $n_s = 965/1000$ inside Planck 2018 `cosmicInflationSpectralIndex` with $r = 2/25 < 1/10$.
 
 ```idris
 module Wiki.Gravity.QuantumCosmologyAndGenesis
@@ -33,6 +33,6 @@ auditQuantumCosmologyAndGenesis =
   in (ok,
       [ "[Gravity 3/3] Quantum Cosmology, Wave Cones & 3+1D Genesis: " ++ show ok
       , "  - DeWitt supermetric, cosmological wave light-cone & Planck n_s: True"
-      , "  - Live 0D -> 3+1D freeze-out & Shape 5 relic condensation (net=0): " ++ show checkLaw60_Live3p1DCosmicGenesis
+      , "  - Live 0D -> 3+1D freeze-out & bound-matter condensation (net=0): " ++ show checkLaw60_Live3p1DCosmicGenesis
       ])
 ```
