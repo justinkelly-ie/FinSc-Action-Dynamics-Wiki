@@ -8,7 +8,7 @@ Given indeterminates $x, y$, `chromoTriad x y` produces the Blue (Euclidean), Re
 
 $$Q_B = x^2 + y^2, \qquad Q_R = x^2 - y^2, \qquad Q_G = 2xy, \qquad Q_R^2 + Q_G^2 = Q_B^2.$$
 
-Embedding these into `companionSpreadMatrix x y` $= \begin{pmatrix} 2 Q_R & -Q_B \\ Q_B & 0 \end{pmatrix}$ over `Box (Box r (Fin 2)) (Fin 2)` yields $\det M = Q_B^2$ and discriminant $\operatorname{tr}(M)^2 - 4 \det M = -4 Q_G^2$ at compile time (`QTT 0`).
+Embedding these into `companionSpreadMatrix x y` $= \begin{pmatrix} 2 Q_R & -Q_B \\ Q_B & 0 \end{pmatrix}$ over `Box (Box r (Fin 2)) (Fin 2)` yields $\det M = Q_B^2$ and discriminant $\mathrm{tr}(M)^2 - 4 \det M = -4 Q_G^2$ at compile time (`QTT 0`).
 
 ## 2. Rational Kepler Third Law & Snell Refraction (Laws 5 & 6)
 

@@ -4,7 +4,7 @@ Both `(2+1)D` relativistic electromagnetic transport and multi-layer dielectric 
 
 ## 1. Relativistic `(2+1)D` Traceless EM Matrix & Boost Invariance (Law 9d)
 
-Encoding $(E_r, E_s, B_z)$ into `emFieldMatrix2x2` $= \begin{pmatrix} E_s & E_r - B_z \\ E_r + B_z & -E_s \end{pmatrix}$ yields $\operatorname{tr}(W) = 0$ and $\det(W) = B_z^2 - E_r^2 - E_s^2$ universally over `Box BoxInt (Space 3)`. Any unimodular boost similarity $W' = B W B^{-1}$ ($\det B = 1$) preserves both tracelessness and $\det(W)$.
+Encoding $(E_r, E_s, B_z)$ into `emFieldMatrix2x2` $= \begin{pmatrix} E_s & E_r - B_z \\ E_r + B_z & -E_s \end{pmatrix}$ yields $\mathrm{tr}(W) = 0$ and $\det(W) = B_z^2 - E_r^2 - E_s^2$ universally over `Box BoxInt (Space 3)`. Any unimodular boost similarity $W' = B W B^{-1}$ ($\det B = 1$) preserves both tracelessness and $\det(W)$.
 
 ## 2. Dielectric Interface & Optical Transfer Stack (Law 9e)
 
