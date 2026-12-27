@@ -1,4 +1,4 @@
-# FinSc-Action-Dynamics-Wiki: The 90 Laws of Physics & Empirical Benchmarks
+# FinSc-Action-Dynamics-Wiki: The 91 Laws of Physics & Empirical Benchmarks
 
 Literate Idris 2 verification suite and reference catalog for **Layer 5 `FinSc-Action-Dynamics`**, built on the 4-layer core stack (`FinSc-Box -> FinSc-SpaceTime -> FinSc-Lens -> FinSc-Physics`).
 
@@ -9,13 +9,13 @@ FinSc-Box             (Layer 1: Pure Nested Box, RecBox, PolyNumber, Space n)
 FinSc-SpaceTime       (Layer 2: Time.{Horizon, Stream}, Geometry + Blind Dynamics)
     │
     ▼
-FinSc-Lens            (Layer 3: Non-Perturbing Horizons, Proportion Readouts, BlackBoxLab)
+FinSc-Lens            (Layer 3: Non-Perturbing Horizons, Proportion Readouts, Universe Lab)
     │
     ▼
 FinSc-Physics         (Layer 4: Variational, GaugeSpin, Conservation)
     │
     ▼
-FinSc-Action-Dynamics (Layer 5: 90 Constructive Laws of Physics + 10 Empirical Benchmarks)
+FinSc-Action-Dynamics (Layer 5: 91 Constructive Laws of Physics + 10 Empirical Benchmarks)
                         └── Verified by FinSc-Action-Dynamics-Wiki (off the main build path)
 ```
 
@@ -42,7 +42,7 @@ FinSc-Action-Dynamics (Layer 5: 90 Constructive Laws of Physics + 10 Empirical B
 - [`InformationAndRenormalization.md`](Library/Wiki/Thermodynamics/InformationAndRenormalization.md) — Laws 19, 20, 21, 22, 22b: Landauer erasure, Kraft-McMillan prefix & Stern-Brocot depth, Callan-Symanzik beta & Fisher quadrance, 2x2 plaquette RG coarse-graining & cyclic work-heat balance.
 
 ### Quantum Coherence, Gates & Relativistic Spinors (`Library/Wiki/Quantum/`)
-- [`BornCoherenceAndNoCloning.md`](Library/Wiki/Quantum/BornCoherenceAndNoCloning.md) — Laws 23, 23b, 23c, 24: Born rule projection, ensemble purity & magic trace channels, QTT `1` readout & algebraic no-cloning obstruction, Bohmian potential.
+- [`BornCoherenceAndNoCloning.md`](Library/Wiki/Quantum/BornCoherenceAndNoCloning.md) — Laws 23, 23b, 23c, 23d, 24: Born rule projection, ensemble purity & magic trace channels, QTT `1` readout & algebraic no-cloning obstruction, Pauli exclusion antisymmetric wedge & Fermi-Dirac occupation, Bohmian potential.
 - [`GatesStabilizersAndOracles.md`](Library/Wiki/Quantum/GatesStabilizersAndOracles.md) — Laws 25, 25b, 25c, 25d: Teleportation 4-syndrome restoration, square-root-free Hadamard & Bell entanglement, Clifford stabilizers, 2-qubit Deutsch-Jozsa interference.
 - [`CavitySpinorsAndRunningCoupling.md`](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) — Laws 26, 27, 27b, 28, 29: Jaynes-Cummings Rabi splitting, bispinor boost chain, chiral grade-5 projectors & Weyl spread persistence, spinor shear coupling, vacuum polarization.
 
@@ -61,7 +61,7 @@ FinSc-Action-Dynamics (Layer 5: 90 Constructive Laws of Physics + 10 Empirical B
 
 ---
 
-## Complete 90-Law Catalog
+## Complete 91-Law Catalog
 
 | # | Physics Law | Core Algebraic Expression | Module | `QTT 0` Witness | Chapter |
 | :---: | :--- | :--- | :--- | :--- | :--- |
@@ -76,7 +76,7 @@ FinSc-Action-Dynamics (Layer 5: 90 Constructive Laws of Physics + 10 Empirical B
 | 9 | Poynting Continuity, Plaquette Gauge & EM Duality | `stepPoyntingCell`, `shiftLinksByPotential`, `emDualTurn`, `emFieldMatrix2x2`, `opticalStackNested` | `ElectromagnetismAndWaves` | `prfLaw09_PoyntingEnergyContinuityAndGlobalClosure`, `prfLaw09b_PlaquetteGaugeInvarianceAndSolenoidClosure`, `prfLaw09c_ElectricMagneticDualityAndEnergyInvariance`, `prfLaw09d_RelativisticEMMatrixInvariantAndBoost`, `prfLaw09e_DielectricTransferDeterminantUniversal` | [Potentials & Duality](Library/Wiki/Electromagnetism/PotentialsGaugeAndDuality.md), [Relativistic & Optics](Library/Wiki/Electromagnetism/RelativisticFieldsAndOptics.md) |
 | 10 | Traceless TT Gravitational Wave & Quadrupole | `traceNested h = 0`, `-q3Dot^2 <= 0` | `ElectromagnetismAndWaves` | `prfLaw10_TracelessGravitationalWaveAndQuadrupoleLoss` | [Relativistic & Optics](Library/Wiki/Electromagnetism/RelativisticFieldsAndOptics.md) |
 | 11 | Dispersion & Multipole `PolyNumber`s | `-C6 / Q^3`, `-C7 / Q^4`, `multipolePoly`, `derivePoly` | `ElectromagnetismAndWaves` | `prfLaw11_LondonAndCasimirPolderAttraction`, `prfLaw11b_MultipolePolySuperpositionAndDerivative` | [Dispersion & Plasma](Library/Wiki/Electromagnetism/DispersionCavitiesAndPlasma.md) |
-| 12 | Casimir Parallel-Plate Force | `E(d-1) - E(d) = -d` | `ElectromagnetismAndWaves` | `prfLaw12_CasimirParallelPlateAttraction` | [Dispersion & Plasma](Library/Wiki/Electromagnetism/DispersionCavitiesAndPlasma.md) |
+| 12 | Casimir Parallel-Plate Pressure | `-cCas / d^4` (`casimirPlatePressureProp`) | `ElectromagnetismAndWaves` | `prfLaw12_CasimirParallelPlateAttraction` | [Dispersion & Plasma](Library/Wiki/Electromagnetism/DispersionCavitiesAndPlasma.md) |
 | 13 | Alfvén MHD Speed & Flux Freezing | `v_A^2 = B^2 / rho`, `B * Area` | `ElectromagnetismAndWaves` | `prfLaw13_AlfvenQuadranceAndFluxFreezing` | [Dispersion & Plasma](Library/Wiki/Electromagnetism/DispersionCavitiesAndPlasma.md) |
 | 14 | Plasma Recombination Decoupling | `nFree / nTotal <= 1/1000` | `ElectromagnetismAndWaves` | `prfLaw14_PlasmaRecombinationDecoupling` | [Dispersion & Plasma](Library/Wiki/Electromagnetism/DispersionCavitiesAndPlasma.md) |
 | 15 | Helmholtz Free Energy, `PolyNumber` & Entropic Cascade | `(U - T S) <.> cnt`, `freeEnergyTempPoly`, `cascadeFreeEnergyDrop` | `ThermodynamicsAndInfo` | `prfLaw15_HelmholtzFreeEnergyLinearity`, `prfLaw15b_FreeEnergyPolyEvaluationAndEntropyDerivative`, `prfLaw15c_MonotoneFreeEnergyCascadeTelescoping` | [Free Energy & Entropic Arrow](Library/Wiki/Thermodynamics/FreeEnergyAndEntropicArrow.md) |
@@ -87,13 +87,13 @@ FinSc-Action-Dynamics (Layer 5: 90 Constructive Laws of Physics + 10 Empirical B
 | 20 | Kraft Prefix & Stern-Brocot Depth | `sum c_l 2^(L-l) <= 2^L` | `ThermodynamicsAndInfo` | `prfLaw20_KraftPrefixCodeAndSternBrocotDepth` | [Info & Renormalization](Library/Wiki/Thermodynamics/InformationAndRenormalization.md) |
 | 21 | Callan-Symanzik Beta & Fisher Quadrance | `rgBetaStepProp`, `fisherQuadranceSum` | `ThermodynamicsAndInfo` | `prfLaw21_CallanSymanzikBetaDragAndFisherMetric` | [Info & Renormalization](Library/Wiki/Thermodynamics/InformationAndRenormalization.md) |
 | 22 | 2x2 Plaquette RG & Cyclic Work–Heat Balance | `coarseGrainPlaquetteBox`, `multiBlockPlaquetteFlux`, `trajectoryEnergyChange` | `ThermodynamicsAndInfo` | `prfLaw22_RGPlaquetteFluxInvariance`, `prfLaw22b_CyclicFirstLawAndMultiBlockRGFixedPoint` | [Info & Renormalization](Library/Wiki/Thermodynamics/InformationAndRenormalization.md) |
-| 23 | Born Rule, Ensemble Coherence & No-Cloning | `bornRuleProjection`, `ensembleCoherenceDeficit`, `noCloningCrossResidual` | `QuantumAndSpin` | `prfLaw23_BornRuleRationalNormalization`, `prfLaw23b_PureVsMixedCoherenceAndTraceChannel`, `prfLaw23c_NoCloningSuperpositionObstruction` | [Born, Coherence & No-Cloning](Library/Wiki/Quantum/BornCoherenceAndNoCloning.md) |
+| 23 | Born Rule, Coherence, No-Cloning & Pauli Exclusion | `bornRuleProjection`, `ensembleCoherenceDeficit`, `noCloningCrossResidual`, `fermionWedge`, `fermiDiracOccupationProp` | `QuantumAndSpin` | `prfLaw23_BornRuleRationalNormalization`, `prfLaw23b_PureVsMixedCoherenceAndTraceChannel`, `prfLaw23c_NoCloningSuperpositionObstruction`, `prfLaw23d_PauliExclusionWedgeAndFermiDirac` | [Born, Coherence & No-Cloning](Library/Wiki/Quantum/BornCoherenceAndNoCloning.md) |
 | 24 | Bohmian Quantum Potential | `-Laplacian(R) / (2 R)` | `QuantumAndSpin` | `prfLaw24_BohmianPotentialVanishesOnUniformAmplitude` | [Born, Coherence & No-Cloning](Library/Wiki/Quantum/BornCoherenceAndNoCloning.md) |
 | 25 | Teleportation, Bell States, Clifford & Deutsch–Jozsa | `bellCorrectionMatrix`, `hadamardBox2`, `cnotBox4`, `deutschJozsaInterference` | `QuantumAndSpin` | `prfLaw25_QuantumTeleportationAllFourSyndromes`, `prfLaw25b_HadamardInvolutionAndBellStateCreation`, `prfLaw25c_CliffordGateConjugationAndBellStabilizers`, `prfLaw25d_DeutschJozsaHadamardInterference` | [Gates, Stabilizers & Oracles](Library/Wiki/Quantum/GatesStabilizersAndOracles.md) |
-| 26 | Jaynes-Cummings Vacuum Rabi Splitting | `2 g (n + 1)` doublet gap | `QuantumAndSpin` | `prfLaw26_JaynesCummingsVacuumRabiSplitting` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
-| 27 | Bispinor Boost Chain & Chiral Projectors | `collapseDihedronBoostChain`, `chiralProjLeft`, `companionSpreadMatrix` | `QuantumAndSpin` | `prfLaw27_BispinorPositiveDensityAndBoostChainDeterminant`, `prfLaw27b_ChiralProjectorsAndUniversalWeylSpreadBoost` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
+| 26 | Jaynes-Cummings Rabi Splitting Quadrance | `4 g^2 (n + 1)` (`jaynesCummingsBlock`, `rabiSplittingQuadrance`) | `QuantumAndSpin` | `prfLaw26_JaynesCummingsVacuumRabiSplitting` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
+| 27 | Bispinor Boost Chain & Chiral Projectors | `collapsePlanarBoostChain`, `chiralProjLeft`, `companionSpreadMatrix` | `QuantumAndSpin` | `prfLaw27_BispinorPositiveDensityAndBoostChainDeterminant`, `prfLaw27b_ChiralProjectorsAndUniversalWeylSpreadBoost` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
 | 28 | Gauge-Covariant & Metric Shear Coupling | `dPsi - q A psi`, `ttMetricShearBox` | `QuantumAndSpin` | `prfLaw28_GaugeCovariantAndSpinorShearCoupling` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
-| 29 | Vacuum Polarization Running Coupling | `alpha0 + alpha0 q^2 / (3(N+1))` | `QuantumAndSpin` | `prfLaw29_VacuumPolarizationUVScreening` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
+| 29 | 1-Loop Dyson QED Running Coupling | `alpha0 / (1 - alpha0 * Pi)` (`1/137 -> 1/128`) | `QuantumAndSpin` | `prfLaw29_VacuumPolarizationUVScreening` | [Cavity, Spinors & Coupling](Library/Wiki/Quantum/CavitySpinorsAndRunningCoupling.md) |
 | 30 | Wilson Loop, QTT `1` Flux & `SU(3)` Color Algebra | `gaugeTransformTriangle`, `transferFluxLinear`, `su3GeneratorBox` | `CondensedAndLattice` | `prfLaw30_GaussianWilsonLoopGaugeInvariance`, `prfLaw30b_LinearBilateralFluxConservation`, `prfLaw30c_Su3TracelessGeneratorsAndCommutators` | [Lattice Gauge & Color](Library/Wiki/Condensed/LatticeGaugeAndColorAlgebra.md) |
 | 31 | Quantized Plaquette Flux on `T^2` | `quantizedPlaquetteFlux` | `CondensedAndLattice` | `prfLaw31_PlaquetteFluxQuantizationAndSubdivision` | [Lattice Gauge & Color](Library/Wiki/Condensed/LatticeGaugeAndColorAlgebra.md) |
 | 32 | Parity-Odd Chern-Simons Photon Mass | `k * e^2` parity oddness | `CondensedAndLattice` | `prfLaw32_ParityOddPhotonMassAndZeroLimit` | [Lattice Gauge & Color](Library/Wiki/Condensed/LatticeGaugeAndColorAlgebra.md) |

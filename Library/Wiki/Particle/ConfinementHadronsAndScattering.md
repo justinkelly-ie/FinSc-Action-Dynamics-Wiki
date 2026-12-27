@@ -12,7 +12,7 @@ Encoding quark and antiquark flavor multiplicities in `Box (Box BoxInt (Fin 6)) 
 
 ## 3. Universal Mandelstam Sum & 2D vs 3D Spatial Buckling (Law 46d)
 
-`mandelstamChannels p1 p2 p3` proves the universal polynomial identity $s + t + u = p_1^2 + p_2^2 + p_3^2 + p_4^2$ in `Box BoxInt (Space 3)`, alongside commuting planar `dihedron` rotations versus non-commuting 3D quaternion buckling `[i, j] = 2k`.
+`mandelstamChannels p1 p2 p3` proves the universal polynomial identity $s + t + u = p_1^2 + p_2^2 + p_3^2 + p_4^2$ in `Box BoxInt (Space 4)`, alongside commuting planar `planarBlockOn` rotations versus non-commuting 3D quaternion buckling `[i, j] = 2k`.
 
 ```idris
 module Wiki.Particle.ConfinementHadronsAndScattering

@@ -9,7 +9,7 @@ Long-range dispersion potentials, multipole expansions, cavity mode sums, MHD fl
 
 ## 2. Casimir Cavity, Alfvén MHD & CMB Decoupling (Laws 12–14)
 
-Discrete standing-mode sums $E(d) = \sum_{k=1}^d k$ produce an attractive parallel-plate force $-d < 0$; Alfvén speed quadrance $B^2/\rho$ and frozen flux $B \cdot A$ stay exact; and `ionizationFractionProp` tracks plasma recombination across the $1/1000$ decoupling threshold.
+Regularized $(3+1)$D Casimir parallel-plate pressure `casimirPlatePressureProp` ($-C_{\text{Cas}} / d^4$) is strictly attractive (`< 0`) and obeys exact inverse-quartic plate-separation scaling ($2^4 P(2) = P(1)$, $3^4 P(3) = P(1)$, matching `casimirForceDistanceExponent = 4`); Alfvén speed quadrance $B^2/\rho$ and frozen flux $B \cdot A$ stay exact; and `ionizationFractionProp` tracks plasma recombination across the $1/1000$ decoupling threshold.
 
 ```idris
 module Wiki.Electromagnetism.DispersionCavitiesAndPlasma

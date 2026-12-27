@@ -4,7 +4,7 @@ Gauge invariance, linear boundary flux transport, color-charge Lie brackets, and
 
 ## 1. Gaussian Wilson Loops & QTT `1` Bilateral Flux Transfer (Laws 30 & 30b)
 
-- **Wilson Loop Invariance:** Mapping `Fin 4` phases ($\pm 1, \pm i$) into `2 x 2` `dihedron` matrices, `gaugeTransformTriangle` conjugates each link by site gauge elements $g_u U_{uv} g_v^{-1}$ and preserves `signedTraceShare`.
+- **Wilson Loop Invariance:** Mapping `Fin 4` phases ($\pm 1, \pm i$) into `2 x 2` `planarBlock` matrices, `gaugeTransformTriangle` conjugates each link by site gauge elements $g_u U_{uv} g_v^{-1}$ and preserves `signedTraceShare`.
 - **Linear Resource Conservation:** Using Idris 2's QTT `1` `LPair` (`#`), `transferFluxLinear` moves signed weight `w` from source to destination with zero cloning or loss, and `roundTripFluxLinear` returns the exact original endpoints.
 
 ## 2. `Fin 3` Traceless Color-Generator Algebra (`SU(3)`) & Plaquette Flux (Laws 30c, 31, 32)

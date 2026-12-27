@@ -31,7 +31,7 @@ covering
 main : IO ()
 main = do
   putStrLn "========================================================"
-  putStrLn "  FINSC-ACTION-DYNAMICS: 90 LAWS OF PHYSICS WIKI SUITE  "
+  putStrLn "  FINSC-ACTION-DYNAMICS: 91 LAWS OF PHYSICS WIKI SUITE  "
   putStrLn "========================================================"
   let reports : List (Bool, List String)
       reports =
@@ -62,7 +62,7 @@ main = do
   qcOk <- runQuickCheckPhysicsProps
   putStrLn ("  [QuickCheck] Randomized physics law properties: " ++ show qcOk)
   if all Builtin.fst reports && qcOk
-    then putStrLn "ALL 90 LAWS OF PHYSICS & EMPIRICAL BENCHMARKS PASSED"
+    then putStrLn "ALL 91 LAWS OF PHYSICS & EMPIRICAL BENCHMARKS PASSED"
     else do
       putStrLn "FINSC-ACTION-DYNAMICS WIKI SUITE FAILED"
       exitFailure
