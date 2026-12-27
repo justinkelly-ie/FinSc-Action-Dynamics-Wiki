@@ -2,6 +2,8 @@
 
 Literate Idris 2 verification suite and reference catalog for **Layer 5 `FinSc-Action-Dynamics`**, built on the 4-layer core stack (`FinSc-Box -> FinSc-SpaceTime -> FinSc-Lens -> FinSc-Physics`).
 
+> **Overview Essays:** [Arc II.1 — Mechanics, Electromagnetism & Entropy (Laws 1–22)](https://justinkelly-ie.github.io/2026/12/21/mechanics-electromagnetism-and-entropy-without-continua.html) · [Arc II.2 — Quantum, Lattice & Nuclear Laws (Laws 23–51)](https://justinkelly-ie.github.io/2026/12/21/from-no-cloning-to-pentaquarks-quantum-lattice-and-nuclear-laws.html) · [Arc II.3 — Horizons, Spin Networks & Benchmarks (Laws 52–60b)](https://justinkelly-ie.github.io/2026/12/21/horizons-spin-networks-and-empirical-benchmarks.html) · [Wiki & Proof Index](https://justinkelly-ie.github.io/wiki/)
+
 ```text
 FinSc-Box             (Layer 1: Pure Nested Box, RecBox, PolyNumber, Space n)
     │
