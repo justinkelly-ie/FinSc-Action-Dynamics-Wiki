@@ -4,11 +4,9 @@ authors = "Justin Kelly"
 brief   = "FinSc-Action-Dynamics-Wiki: Literate Laws of Physics Catalog & Verification Suite"
 
 depends = base >= 0.8.0
-        , linear
         , idris2-quickcheck
         , finsc-box
         , finsc-spacetime
-        , finsc-lens
         , finsc-physics
         , finsc-action-dynamics
 

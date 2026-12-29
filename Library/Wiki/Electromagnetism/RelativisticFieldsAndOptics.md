@@ -4,7 +4,7 @@ Both `(2+1)D` relativistic electromagnetic transport and multi-layer dielectric 
 
 ## 1. Relativistic `(2+1)D` Traceless EM Matrix & Boost Invariance (Law 9d)
 
-Encoding $(E_r, E_s, B_z)$ into `emFieldMatrix2x2` $= \begin{pmatrix} E_s & E_r - B_z \\ E_r + B_z & -E_s \end{pmatrix}$ yields $\mathrm{tr}(W) = 0$ and $\det(W) = B_z^2 - E_r^2 - E_s^2$ universally over `Box BoxInt (Space 4)` ($\mathbb{Z}[E_r, E_s, B_z, \beta]$). Symbolic unimodular boost conjugation $W' = B_\beta W \operatorname{adj}(B_\beta)$ ($\det B_\beta = 1$) via `composeRingNested` and `adjugateOn` preserves both tracelessness and $\det(W)$ identically via `Refl`.
+Encoding $(E_r, E_s, B_z)$ into `emFieldMatrix2x2` $= \begin{pmatrix} E_s & E_r - B_z \\ E_r + B_z & -E_s \end{pmatrix}$ yields $\mathrm{tr}(W) = 0$ and $\det(W) = B_z^2 - E_r^2 - E_s^2$ universally over `Box BoxInt (Space 4)` ($\mathbb{Z}[E_r, E_s, B_z, \beta]$). Symbolic unimodular boost conjugation $W' = B_\beta W \operatorname{adj}(B_\beta)$ ($\det B_\beta = 1$) via `composeNested` and `adjugateOn` preserves both tracelessness and $\det(W)$ identically via `Refl`.
 
 ## 2. Dielectric Interface & Optical Transfer Stack (Law 9e)
 
