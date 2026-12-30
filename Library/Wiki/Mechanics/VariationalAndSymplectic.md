@@ -4,7 +4,7 @@ In finite multiset physics, dynamics does not require smooth manifolds or infini
 
 ## 1. Stationary Action & Geodesic Least Action (Laws 1 & 1b)
 
-Adding an arbitrary perturbation $+\delta$ at step $t$ together with its equal-and-opposite counterweight $-\delta$ (`varyStepAction`) leaves the action multiset unchanged by the fundamental annihilation rule $[+\delta, -\delta] = []$. On a flat metric `blueMetric` with zero potential (`emptyRecBox`), straight-line trajectories minimize `trajectoryAction` with vanishing discrete Euler–Lagrange residual:
+Adding an arbitrary perturbation $+\delta$ at step $t$ together with its equal-and-opposite counterweight $-\delta$ (`varyStepAction`) leaves the action multiset unchanged by the fundamental annihilation rule $[+\delta, -\delta] = []$. On a flat metric `blueMetric` with zero potential (`BoxLeaf`), straight-line trajectories minimize `trajectoryAction` with vanishing discrete Euler–Lagrange residual:
 
 $$\text{stationarityResidual}(g, V, q_0, q_1, q_2) = \text{BoxLeaf}.$$
 

@@ -1,6 +1,6 @@
 # Helmholtz Free Energy, Polynomial Expansion & Entropic Arrow (Laws 15–15c)
 
-In finite multiset thermodynamics, energy, entropy, and free energy are exact integer inner products and `PolyNumber` expansions (`RecBox BoxInt`) with zero floating-point drift.
+In finite multiset thermodynamics, energy, entropy, and free energy are exact integer inner products and `PolyNumber` expansions (`Box BoxInt Nat`) with zero floating-point drift.
 
 ## 1. Multi-Sector Helmholtz Linearity (Law 15)
 
@@ -8,7 +8,7 @@ Given internal energy weights $U$, entropy weights $S$, and sector counts $N$ in
 
 ## 2. Temperature-Expansion `PolyNumber` & Legendre Derivative (Law 15b)
 
-Encoding $F(T) = U - S \cdot T$ directly into `freeEnergyTempPoly u s` (`PolyNumber = RecBox BoxInt`) makes thermodynamic differentiation purely algebraic: `derivePoly` extracts $-S = \partial F / \partial T$ identically without limits.
+Encoding $F(T) = U - S \cdot T$ directly into `freeEnergyTempPoly u s` (`PolyNumber = Box BoxInt Nat`) makes thermodynamic differentiation purely algebraic: `derivePoly` extracts $-S = \partial F / \partial T$ identically without limits.
 
 ## 3. Monotone Entropic Cascade & Telescoping Second Law (Law 15c)
 

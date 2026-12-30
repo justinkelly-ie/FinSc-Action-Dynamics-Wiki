@@ -8,7 +8,7 @@ DeWitt supermetric symmetry, sparse `Space 1` relativistic wave propagation, par
 
 ## 2. Vacuum-Split `3+1D` Freeze-Out & Slow-Roll Inflation (Laws 60 & 60b)
 
-`vacuumSplitRoot0D` (`0 = +amp - amp`) unfolds via `freezeUniverseEpoch0D` from `0D -> 1D -> 2D -> 3+1D` with bound-matter residue (`matterResidueQuadrance > 0`, `totalMassRecBox == 0`). `slowRollSpectralIndexProp` and `tensorToScalarRatioProp` evaluate $(\varepsilon = 1/200, \eta = -1/400)$ to $n_s = 965/1000$ inside Planck 2018 `cosmicInflationSpectralIndex` with $r = 2/25 < 1/10$.
+`vacuumSplitState0D` (`0 = +amp - amp`) unfolds via `freezeStateEpoch0D` from `0D -> 1D -> 2D -> 3+1D` with bound-matter residue (`stateMatterQuadrance > 0`, `totalMassRecBox . packStateToRoot == 0`). `slowRollSpectralIndexProp` and `tensorToScalarRatioProp` evaluate $(\varepsilon = 1/200, \eta = -1/400)$ to $n_s = 965/1000$ inside Planck 2018 `cosmicInflationSpectralIndex` with $r = 2/25 < 1/10$.
 
 ```idris
 module Wiki.Gravity.QuantumCosmologyAndGenesis

@@ -1,11 +1,11 @@
 # Dispersion Forces, Multipole PolyNumbers, Casimir Cavities & Plasma (Laws 11–14)
 
-Long-range dispersion potentials, multipole expansions, cavity mode sums, MHD flux freezing, and plasma recombination all evaluate cleanly in exact `Proportion` and `PolyNumber` (`RecBox BoxInt`) arithmetic.
+Long-range dispersion potentials, multipole expansions, cavity mode sums, MHD flux freezing, and plasma recombination all evaluate cleanly in exact `Proportion` and `PolyNumber` (`Box BoxInt Nat`) arithmetic.
 
 ## 1. London, Casimir–Polder & Multipole `PolyNumber`s (Laws 11 & 11b)
 
 - **Dispersion Forces:** `londonDispersionProp` ($-C_6 / Q^3$) and `casimirPolderProp` ($-C_7 / Q^4$) remain strictly negative (`< 0`) in exact rational `Proportion`.
-- **Multipole `PolyNumber`s:** Encoding monopole, dipole, and quadrupole moments into `PolyNumber = RecBox BoxInt` (`multipolePoly`) gives `isPolyNumber` certification, additive evaluation `evalPolyAt (p1 + p2) u == evalPolyAt p1 u + evalPolyAt p2 u`, exact algebraic differentiation `derivePoly`, and Cauchy product degree additivity (`polyDegree (p1 * p2) == 4`).
+- **Multipole `PolyNumber`s:** Encoding monopole, dipole, and quadrupole moments into `PolyNumber = Box BoxInt Nat` (`multipolePoly = fromListBox`) gives `isPolyNumber` certification, additive evaluation `evalPolyAt (p1 + p2) u == evalPolyAt p1 u + evalPolyAt p2 u`, exact algebraic differentiation `derivePoly`, and Cauchy product degree additivity (`polyDegree (p1 * p2) == 4`).
 
 ## 2. Casimir Cavity, Alfvén MHD & CMB Decoupling (Laws 12–14)
 
